@@ -1,7 +1,7 @@
 
 Cette documentation permet de recenser la façon dont les différents fournisseurs ingèrent les données afin de les intégrer dans leurs propres bases de données.
 
-## Waze
+# Waze
 
 Waze se base sur le **protocole CIFS** (Closure and Incident Feed Specification) pour décrire les incidents et les routes fermées.
 
@@ -26,9 +26,9 @@ Les formats de données possibles peuvent être en JSON ou XML.
 
 Pour plus d'informations, se référer à la [documentation](https://developers.google.com/waze/data-feed/cifs-specification).
 
-## Google Maps
+# Google Maps
 
-## Apple Maps
+# Apple Maps
 
 ## TomTom
 
