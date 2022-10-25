@@ -1,7 +1,7 @@
 
 Cette documentation permet de recenser la façon dont les calculateurs d’itinéraires ingèrent les données afin de les intégrer dans leurs propres bases de données.
 
-# Standards
+# Standards et précédents
 
 ## GTFS
 
@@ -14,6 +14,12 @@ Standard européen d'échange de données relatives au trafic routier
 Page d'intérêt : [`TrafficRegulation`](https://docs.datex2.eu/trafficregulation/index.html) - Modélisation de réglementation routière, notamment émanant d'autorités compétentes
 
 **TODO** : étudier la modélisation proposée par `TrafficRegulation`
+
+## CEREMA - Schéma sur les arrêtés permanents de circulation en ville pour le transport de marchandises
+
+[data.gouv.fr](https://schema.data.gouv.fr/CEREMA/schema-arrete-circulation-marchandises/) | [Espace arrêtés - Fablog (Open Data France)](https://opendatafrance.gitbook.io/fablog/espace-arretes/accueil)
+
+Concerne seulement les arrêtés marchandises
 
 # Services numériques
 
