@@ -12,7 +12,7 @@ Les formats de données possibles peuvent être en JSON ou XML.
 | id * | Identifiant alphanumérique unique (ex: LND11DEayKr)
 |type * | `ROAD_CLOSED\|ACCIDENT\|CONSTRUCTION\|HAZARD\|POLICE\|CHIT_CHAT\|JAM\|CAMERA` Uniquement le type `ROAD_CLOSED` entrainera la fermeture complète d'une route.
 |subtype | Permet de spécifier avec plus de précision un type. [Voir la liste complète des sous-types ici](https://developers.google.com/waze/data-feed/cifs-specification#incident-subtypes).|
-| polyline * | Coordonnées de latitude et de longitude qui décrivent le lieu de l'incident. L'ordre des points reflète la direction de la circulation de l'incident ! |
+| polyline * | Coordonnées de latitude et de longitude qui décrivent le lieu de l'incident. L'ordre des points reflète la direction de la circulation. |
 | direction | `BOTH_DIRECTIONS\|ONE_DIRECTION` Permet de spécifier si l'incident concerne un sens ou les deux. |
 | street * | Indique le nom de la rue et doit correspondre à la carte Waze. |
 | starttime * | Indique la date de début de l'incident. (format ISO 8601)|
