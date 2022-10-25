@@ -5,7 +5,7 @@ Cette documentation permet de recenser la façon dont les différents fournisseu
 
 Waze se base sur le **protocole CIFS** (Closure and Incident Feed Specification) pour décrire les incidents et les routes fermées.
 
-Les formats de données possibles peuvent être en JSON ou XML.
+Pour pouvoir contribuer aux données de Waze, se référer à la [documentation](https://developers.google.com/waze/data-feed/constructing-a-partner-feed) (flux de données, validations, partner hub etc.).
 
 | Élément        | Description |
 |----------------|-------------|
