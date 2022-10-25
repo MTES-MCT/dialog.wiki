@@ -74,9 +74,9 @@ Plus d'informations sur le [modèle de données](https://github.com/CEREMA/schem
 Waze se base sur le **protocole CIFS** (Closure and Incident Feed Specification) pour décrire les incidents et les routes fermées.
 Le flux doit être au format **JSON** ou **XML**.
 
-| Élément        | Description |
-|----------------|-------------|
-| id * | Identifiant alphanumérique unique (ex: LND11DEayKr)
+| Élément        | Description | Obligatoire |
+|----------------|-------------|-------------|
+| id * | Identifiant alphanumérique unique (ex: LND11DEayKr) | Oui |
 |type * | `ROAD_CLOSED\|ACCIDENT\|CONSTRUCTION\|HAZARD\|POLICE\|CHIT_CHAT\|JAM\|CAMERA` Uniquement le type `ROAD_CLOSED` entrainera la fermeture complète d'une route.
 |subtype | Permet de spécifier avec plus de précision un type. [Voir la liste complète des sous-types ici](https://developers.google.com/waze/data-feed/cifs-specification#incident-subtypes).|
 | polyline * | Coordonnées de latitude et de longitude qui décrivent le lieu de l'incident. L'ordre des points reflète la direction de la circulation. |
