@@ -5,6 +5,7 @@ Cette documentation permet de recenser la façon dont les calculateurs d’itin�
 
 ## Flux de données 
 Waze se base sur le **protocole CIFS** (Closure and Incident Feed Specification) pour décrire les incidents et les routes fermées.
+Le flux doit être au format **JSON** ou **XML**.
 
 | Élément        | Description |
 |----------------|-------------|
