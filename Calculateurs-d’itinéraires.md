@@ -1,7 +1,23 @@
 
 Cette documentation permet de recenser la façon dont les calculateurs d’itinéraires ingèrent les données afin de les intégrer dans leurs propres bases de données.
 
-# Waze
+# Standards
+
+## GTFS
+
+## DATEX II
+
+[Site web](https://datex2.eu/) | [Documentation](https://docs.datex2.eu/)
+
+Standard européen d'échange de données relatives au trafic routier
+
+Page d'intérêt : [`TrafficRegulation`](https://docs.datex2.eu/trafficregulation/index.html) - Modélisation de réglementation routière, notamment émanant d'autorités compétentes
+
+**TODO** : étudier la modélisation proposée par `TrafficRegulation`
+
+# Services numériques
+
+## Waze
 
 ## Flux de données 
 Waze se base sur le **protocole CIFS** (Closure and Incident Feed Specification) pour décrire les incidents et les routes fermées.
@@ -24,14 +40,13 @@ Le flux doit être au format **JSON** ou **XML**.
 
 Pour plus d'informations, se référer à la [documentation](https://developers.google.com/waze/data-feed/cifs-specification).
 
-## Contribution
+### Contribution
 
 - Créer un flux partenaire : https://developers.google.com/waze/data-feed/constructing-a-partner-feed
 - Configuration du flux : https://developers.google.com/waze/data-feed/feed-setup
 
-# Google Maps
+## Google Maps
 
-# Apple Maps
+## Apple Maps
 
-# TomTom
-
+## TomTom
