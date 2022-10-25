@@ -17,12 +17,12 @@ Les formats de données possibles peuvent être en JSON ou XML.
 | street * | Indique le nom de la rue et doit correspondre à la carte Waze. |
 | starttime * | Indique la date de début de l'incident. (format ISO 8601)|
 | endtime **| Indique la date de fin de l'incident. Si auncune date n'est spécifiée, la valeur par défaut sera de 14 jours. (format ISO 8601)|
-| lane impact | test |
-| schedule | test |
+| lane impact ** | Permet de spécifier, dans le cas de plusieurs voies, laquelle est impactée par l'incident |
+| schedule ** | Encapsule toutes les dates et heures de début et de fin de l'incident. |
 
 **\* champs obligatoires**
 
-**\*\* champs demandés**
+**\*\* champs facultatifs**
 
 Pour plus d'informations, se référer à la [documentation](https://developers.google.com/waze/data-feed/cifs-specification).
 
@@ -30,5 +30,5 @@ Pour plus d'informations, se référer à la [documentation](https://developers.
 
 # Apple Maps
 
-## TomTom
+# TomTom
 
