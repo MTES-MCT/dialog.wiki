@@ -10,19 +10,17 @@ Les formats de données possibles peuvent être en JSON ou XML.
 | Élément        | Description |
 |----------------|-------------|
 | id * | Identifiant alphanumérique unique (ex: LND11DEayKr)
-|type *        | `ROAD_CLOSED\|ACCIDENT\|CONSTRUCTION\|HAZARD\|POLICE\|CHIT_CHAT\|JAM\|CAMERA` Uniquement le type `ROAD_CLOSED` entrainera la fermeture complète d'une route.
-|subtype **         | Permet de spécifier avec plus de précision un type. [Voir la liste complète des sous-types ici](https://developers.google.com/waze/data-feed/cifs-specification#incident-subtypes).|
-| polyline * | test |
-| direction **| `BOTH_DIRECTIONS\|ONE_DIRECTION` Permet de spécifier si l'incident concerne un sens ou les deux. |
+|type * | `ROAD_CLOSED\|ACCIDENT\|CONSTRUCTION\|HAZARD\|POLICE\|CHIT_CHAT\|JAM\|CAMERA` Uniquement le type `ROAD_CLOSED` entrainera la fermeture complète d'une route.
+|subtype | Permet de spécifier avec plus de précision un type. [Voir la liste complète des sous-types ici](https://developers.google.com/waze/data-feed/cifs-specification#incident-subtypes).|
+| polyline * | Coordonnées de latitude et de longitude qui décrivent le lieu de l'incident. L'ordre des points reflète la direction de la circulation de l'incident ! |
+| direction | `BOTH_DIRECTIONS\|ONE_DIRECTION` Permet de spécifier si l'incident concerne un sens ou les deux. |
 | street * | Indique le nom de la rue et doit correspondre à la carte Waze. |
 | starttime * | Indique la date de début de l'incident. (format ISO 8601)|
-| endtime **| Indique la date de fin de l'incident. Si auncune date n'est spécifiée, la valeur par défaut sera de 14 jours. (format ISO 8601)|
-| lane impact ** | Permet de spécifier, dans le cas de plusieurs voies, laquelle est impactée par l'incident |
-| schedule ** | Encapsule toutes les dates et heures de début et de fin de l'incident. |
+| endtime | Indique la date de fin de l'incident. Si auncune date n'est spécifiée, la valeur par défaut sera de 14 jours. (format ISO 8601)|
+| lane impact | Permet de spécifier, dans le cas de plusieurs voies, laquelle est impactée par l'incident |
+| schedule | Encapsule toutes les dates et heures de début et de fin de l'incident. |
 
 **\* champs obligatoires**
-
-**\*\* champs facultatifs**
 
 Pour plus d'informations, se référer à la [documentation](https://developers.google.com/waze/data-feed/cifs-specification).
 
