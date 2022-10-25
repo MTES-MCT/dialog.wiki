@@ -3,11 +3,11 @@ Cette documentation permet de recenser la façon dont les calculateurs d’itin�
 
 # Standards et précédents
 
-## :white_circle: GTFS
+## GTFS :white_circle: 
 
 [Site web](https://gtfs.org/)
 
-## :white_circle: DATEX II
+## DATEX II :white_circle:
 
 [Site web](https://datex2.eu/) | [Documentation](https://docs.datex2.eu/)
 
@@ -17,7 +17,7 @@ Page d'intérêt : [`TrafficRegulation`](https://docs.datex2.eu/trafficregulatio
 
 **TODO** : étudier la modélisation proposée par `TrafficRegulation`
 
-## :heavy_check_mark:  CEREMA - Schéma sur les arrêtés permanents de circulation en ville pour le transport de marchandises
+## CEREMA - Schéma sur les arrêtés permanents de circulation en ville pour le transport de marchandises :heavy_check_mark:
 
 [data.gouv.fr](https://schema.data.gouv.fr/CEREMA/schema-arrete-circulation-marchandises/) | [Schéma sur GitHub](https://github.com/CEREMA/schema-arrete-circulation-marchandises) | [Espace arrêtés - Fablog (Open Data France)](https://opendatafrance.gitbook.io/fablog/espace-arretes/accueil)
 
@@ -68,7 +68,7 @@ Plus d'informations sur le [modèle de données](https://github.com/CEREMA/schem
 
 # Services numériques
 
-## :heavy_check_mark:  Waze
+## Waze :heavy_check_mark:
 
 ### Flux de données 
 Waze se base sur le **protocole CIFS** (Closure and Incident Feed Specification) pour décrire les incidents et les routes fermées.
