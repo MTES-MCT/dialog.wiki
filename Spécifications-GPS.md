@@ -1,5 +1,5 @@
 
-Cette documentation permet de recenser la façon dont les différents fournisseurs ingèrent les données afin de les intégrer dans leurs propres bases de données.
+Cette documentation permet de recenser la façon dont les calculateurs d’itinéraires ingèrent les données afin de les intégrer dans leurs propres bases de données.
 
 # Waze
 
