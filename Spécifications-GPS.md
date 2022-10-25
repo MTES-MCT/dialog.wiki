@@ -3,9 +3,8 @@ Cette documentation permet de recenser la façon dont les différents fournisseu
 
 # Waze
 
+## Flux de données 
 Waze se base sur le **protocole CIFS** (Closure and Incident Feed Specification) pour décrire les incidents et les routes fermées.
-
-Pour pouvoir contribuer aux données de Waze, se référer à la [documentation](https://developers.google.com/waze/data-feed/constructing-a-partner-feed) (flux de données, validations, partner hub etc.).
 
 | Élément        | Description |
 |----------------|-------------|
@@ -23,6 +22,11 @@ Pour pouvoir contribuer aux données de Waze, se référer à la [documentation]
 **\* champs obligatoires**
 
 Pour plus d'informations, se référer à la [documentation](https://developers.google.com/waze/data-feed/cifs-specification).
+
+## Contribution
+
+- Créer un flux partenaire : https://developers.google.com/waze/data-feed/constructing-a-partner-feed
+- Configuration du flux : https://developers.google.com/waze/data-feed/feed-setup
 
 # Google Maps
 
