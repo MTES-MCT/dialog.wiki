@@ -17,7 +17,7 @@ Page d'intérêt : [`TrafficRegulation`](https://docs.datex2.eu/trafficregulatio
 
 **TODO** : étudier la modélisation proposée par `TrafficRegulation`
 
-## :white_circle:  CEREMA - Schéma sur les arrêtés permanents de circulation en ville pour le transport de marchandises
+## :heavy_check_mark:  CEREMA - Schéma sur les arrêtés permanents de circulation en ville pour le transport de marchandises
 
 [data.gouv.fr](https://schema.data.gouv.fr/CEREMA/schema-arrete-circulation-marchandises/) | [Schéma sur GitHub](https://github.com/CEREMA/schema-arrete-circulation-marchandises) | [Espace arrêtés - Fablog (Open Data France)](https://opendatafrance.gitbook.io/fablog/espace-arretes/accueil)
 
