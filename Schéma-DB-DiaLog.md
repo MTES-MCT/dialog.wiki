@@ -83,15 +83,9 @@ v2
      email: string
   }
 
-  class Metropolis {
-     id: uuid
+  class Organization {
+     siret: $siret
      name: string
-  }
-
-  class City {
-    id: uuid
-    name: string
-    insee_code: string
   }
 
   class RegulationOrder {
@@ -130,9 +124,8 @@ v2
     street: string
   }
 
-  Metropolis "1,N" -- "1,1" City 
-  User "1,1" -- "1,N" City
-  RegulationOrder "1,1" -- "1,N" City
+  User "1,1" -- "1,N" Organization
+  RegulationOrder "1,1" -- "1,N" Organization
   Period "1,1" -- "1,N" RegulationOrder : valid
   Period "0,1" -- "1,N" RegulationOrder : exception
   ZFE "1,1" -- "0,1" RegulationOrder
