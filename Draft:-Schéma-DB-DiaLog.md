@@ -1,7 +1,7 @@
 Proposition de schéma de DB DiaLog
 ```mermaid
   classDiagram
-  directionRTL
+  direction RL
   class City {
     id: uuid
     name: string
