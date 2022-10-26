@@ -1,7 +1,6 @@
 Proposition de schéma de DB DiaLog
 ```mermaid
   classDiagram
-
   class City {
     id: uuid
     name: string
@@ -47,9 +46,9 @@ Proposition de schéma de DB DiaLog
   }
 
   Regulation "1,1" -- "1,N" City : être dans
-  Period "1,1" --> "1,N" Regulation : valid
-  Period "1,1" --> "1,N" Regulation : exception
-  ZFE "1,1" --> "0,1" Regulation : a
-  Incident "1,1" --> "0,1" Regulation : avoir
-  Vehicle "0,N" --> "0,N" Incident : avoir
+  Period "1,1" -- "1,N" Regulation : valid
+  Period "1,1" -- "1,N" Regulation : exception
+  ZFE "1,1" -- "0,1" Regulation : a
+  Incident "1,1" -- "0,1" Regulation : avoir
+  Vehicle "0,N" -- "0,N" Incident : avoir
 ```
