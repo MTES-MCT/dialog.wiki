@@ -2,6 +2,14 @@ Proposition de schéma de DB DiaLog
 ```mermaid
   classDiagram
   direction RL
+
+  class User {
+     id: uuid
+     first_name: string
+     last_name: string
+     email: string
+  }
+
   class City {
     id: uuid
     name: string
@@ -46,6 +54,7 @@ Proposition de schéma de DB DiaLog
     street: string
   }
 
+  User "1,1" -- "1,N" City : être dans
   Regulation "1,1" -- "1,N" City : être dans
   Period "1,1" -- "1,N" Regulation : valid
   Period "1,1" -- "1,N" Regulation : exception
