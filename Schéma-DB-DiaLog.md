@@ -59,12 +59,12 @@ Proposition de schéma de DB DiaLog
     street: string
   }
 
-  User "1,1" -- "1,N" City 
-  User "1,1" -- "1,N" City : être dans
-  Regulation "1,1" -- "1,N" City : être dans
+  Metropolis "1,N" -- "1,1" City 
+  User "1,1" -- "1,N" City
+  Regulation "1,1" -- "1,N" City
   Period "1,1" -- "1,N" Regulation : valid
   Period "1,1" -- "1,N" Regulation : exception
-  ZFE "1,1" -- "0,1" Regulation : concerne
-  Incident "1,1" -- "0,1" Regulation : appartient à
-  Vehicle "1,N" -- "0,N" Incident : concerne
+  ZFE "1,1" -- "0,1" Regulation
+  Incident "1,1" -- "0,1" Regulation
+  Vehicle "1,N" -- "0,N" Incident
 ```
