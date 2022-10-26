@@ -1,6 +1,6 @@
-Les jeux de données d'une [ZFE](https://schema.data.gouv.fr/etalab/schema-zfe/latest.html) doivent être au format GeoJSON encodé en UTF8.
+Les jeux de données d'une [ZFE](https://schema.data.gouv.fr/etalab/schema-zfe/latest.html) doivent être au format [GeoJSON](https://fr.wikipedia.org/wiki/GeoJSON) encodé en UTF8.
 
-Le référentiel à suivre pour la production des données est le Référentiel Grande Echelle de l'IGN. Le système de projection retenu est le WGS84 comme le recommande le standard GeoJSON. Les tronçons routiers exceptionnels doivent être extraits de la couche `TRONCON_DE_ROUTE` de la **BD Topo de l'IGN**.
+Le référentiel à suivre pour la production des données est le [Référentiel Grande Echelle](https://www.data.gouv.fr/fr/datasets/referentiel-a-grande-echelle-rge/) de l'IGN. Le système de projection retenu est le [WGS 84](https://fr.wikipedia.org/wiki/WGS_84) (code EPSG 4326 en 2D) comme le recommande le standard GeoJSON. Les tronçons routiers exceptionnels doivent être extraits de la couche `TRONCON_DE_ROUTE` de la **BD Topo de l'IGN**.
 
 # Propriétés de réglementation 
 
