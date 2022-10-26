@@ -28,7 +28,7 @@ Source [etalab](https://github.com/etalab/schema-zfe/blob/master/schema.json)
 
 Exemple de format `polygon` :
 
-```json
+```jsonc
 {
   "type": "FeatureCollection",
   "features": [
@@ -46,7 +46,7 @@ Exemple de format `polygon` :
               2.408554054441555,
               48.83481394970757
             ],
-            ...,
+            // ...,
           ]
         ]
       },
