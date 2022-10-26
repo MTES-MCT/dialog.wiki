@@ -6,15 +6,194 @@ Cette page synthétise les recherches techniques sur la modélisation existante,
 
 [Site web](https://gtfs.org/)
 
-## DATEX II :white_circle:
+## DATEX II
 
 [Site web](https://datex2.eu/) | [Documentation](https://docs.datex2.eu/) | [Webtool](https://webtool.datex2.eu/) | [Introduction vidéo](https://www.youtube.com/watch?v=rTUOaNRwha8)
 
-Standard européen d'échange de données relatives au trafic routier.
+### Généralités
+
+DATEX II est un standard européen d'échange de données relatives au trafic routier. Il est né dans les années 90 du besoin de standardiser l'échange de données au niveau européen pour des besoins opérationnels notamment (autoroutes, centres de régulation routière, opérateurs routiers, etc). Il a évolué jusqu'à aujourd'hui.
 
 Il est par exemple [utilisé par TomTom](https://developer.tomtom.com/intermediate-traffic-service/documentation/service/tomtom-traffic-incidents-intermediate-service-datex-ii#response-example) pour mettre à disposition des données d'incidents routiers, ou [par HERE](https://developer.here.com/documentation/traffic-data-service/dev_guide/index.html) pour une API "avancée" de données de trafic routier.
 
-TODO
+Son échelle est européenne et son périmètre englobe l'ensemble du réseau routier. DATEX II est donc _très_ complet et _très_ détaillé. Il recouvre bien plus que la réglementation de circulation.
+
+Il faut donc en choisir un sous-ensemble pertinent pour le périmètre choisi, par exemple la diffusion d'arrêtés de circulation pour travaux.
+
+### Outils
+
+* [Webtool](https://webtool.datex2.eu/) - Permet de générer un sous-schéma, au format XML ou JSONSchema.
+
+  Utile pour générer des fichiers JSONSchema (choisir les packages Common, Situation et TrafficRegulation) et explorer le modèle de données dans un éditeur de texte.
+
+### Structure du modèle de données
+
+Le modèle de données est structuré "à l'ancienne", en _packages_ et en _classes_. Il a vraisemblablement été conçu pour être utilisable avec les outils de l'écosystème Java, en vogue à l'époque de la création du standard. Néanmoins la spécification reste agnostique.
+
+Le modèle de données est fortement normalisé : nombreuses entités imbriquées les unes dans les autres (_nested_).
+
+Il y a 4 _packages_ notables : 
+
+* [`Common`](https://docs.datex2.eu/common/index.html) : format d'une `payloadPublication`, validité, période, types de données... ;
+* [`LocationReferencing`](https://docs.datex2.eu/location/index.html) : localisations ;
+* [`Situation`](https://docs.datex2.eu/situation/index.html) : événements routiers ; 
+* [`TrafficRegulation`](https://docs.datex2.eu/trafficregulation/index.html) : réglementation de circulation).
+
+En pratique, un message dit "au format DATEX II" est une arborescence XML contenant un noeud `payloadPublication` :
+
+```xml
+<d2LogicalModel modelBaseVersion="1.0">
+  <payloadPublication>
+    <!-- ... --->
+  </payloadPublication>
+</d2LogicalModel>
+```
+
+#### `SituationPublication` - Evénements routiers
+
+Pour un événement routier, appelé `SituationPublication`, le noeud `payloadPublication` contiendra un noeud enfant `situation`. Ce noeud `situation` contiendra lui-même un ou plusieurs noeuds `situationRecord`.
+
+Ce type de message peut être intéressant car l'événement routier peut être causé par des travaux (`roadworks`).
+
+Voici un exemple de `SituationPublication` tiré de la documentation TomTom. Il décrit un cas de circulation anormalement lente (18 km/h), en voie de congestion et occasionnant un retard de 1min34s (94s) le 12 décembre 2015 à 9h03 sur lz segment de route identifié par la référence [OpenLR](https://en.wikipedia.org/wiki/OpenLR) `CweksCU8dxt9DP8AAmQcSRE=` (visualiser avec [TomTom OpenLR Decoder](https://demo.tomtom.com/) : c'est une route en sortie du village de Hattorf, en Allemagne).
+
+```xml
+<d2LogicalModel modelBaseVersion="1.0">
+  <exchange>
+    <supplierIdentification>
+      <country>nl</country>
+      <nationalIdentifier>TomTom Traffic Service</nationalIdentifier>
+    </supplierIdentification>
+  </exchange>
+  <payloadPublication xsi:type="SituationPublication" lang="en">
+    <publicationTime>2015-12-14T12:09:03Z</publicationTime>
+    <publicationCreator>
+      <country>other</country>
+      <nationalIdentifier>a557f357-4196-4f7f-8002-8c8aa0e18193</nationalIdentifier>
+    </publicationCreator>
+    <situation id="TTI-a557f357-4196-4f7f-8002-8c8aa0e18193-TTL119738232499376">
+      <headerInformation>
+        <confidentiality>internalUse</confidentiality>
+        <informationStatus>real</informationStatus>
+        <urgency>urgent</urgency>
+      </headerInformation>
+      <situationRecord xsi:type="AbnormalTraffic" id="TTI-a557f357-4196-4f7f-8002-8c8aa0e18193-TTL119738232499376-1">
+        <situationRecordCreationTime>2015-12-14T12:09:03Z</situationRecordCreationTime>
+        <situationRecordVersion>1</situationRecordVersion>
+        <situationRecordVersionTime>2015-12-14T12:09:03Z</situationRecordVersionTime>
+          <situationRecordFirstSupplierVersionTime>2015-12-14T12:09:03Z</situationRecordFirstSupplierVersionTime>
+        <probabilityOfOccurrence>probable</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2015-12-14T12:09:03Z</overallStartTime>
+            <overallEndTime>2015-12-14T12:29:03Z</overallEndTime>
+          </validityTimeSpecification>
+        </validity>
+        <impact>
+          <delays>
+            <delayTimeValue>94.0</delayTimeValue>
+          </delays>
+        </impact>
+        <groupOfLocations>
+          <locationContainedInGroup xsi:type="Linear">
+            <locationExtension>
+              <openlr>
+                <binary version="3">CweksCU8dxt9DP8AAmQcSRE=</binary>
+              </openlr>
+            </locationExtension>
+          </locationContainedInGroup>
+        </groupOfLocations>
+        <situationRecordExtension>
+          <alertCEventCode>115</alertCEventCode>
+        </situationRecordExtension>
+        <abnormalTrafficType>slowTraffic</abnormalTrafficType>
+        <trafficTrendType>trafficBuildingUp</trafficTrendType>
+        <abnormalTrafficExtension>
+          <averageSpeed>18.0</averageSpeed>
+        </abnormalTrafficExtension>
+      </situationRecord>
+    </situation>
+  [...]
+  </payloadPublication>
+</d2LogicalModel>
+```
+
+#### `TrafficRegulationPublication` - Réglementation de circulation
+
+Dans un message de type `TrafficRegulationPublication`, qui modélise une réglementation de circulation s'appliquant sur une période et un lieu donné, le noeud `payloadPublication` contient un noeud `trafficRegulation`.
+
+La réglementation peut provenir de sources diverses. Parmi ces sources, on trouve `trafficRegulationFromCompetentAuthorities`, qui modélise une réglementation "issue d'autorités compétentes". Un tel noeud contient un ou plusieurs noeuds `trafficRegulationOrder`, modélisant des arrêtés de circulation.
+
+À noter :
+
+* La modélisation intègre la possibilité que la validité et la localisation diffèrent entre l'arrêté et la réalité (`validityByOrder` vs `implementedValidity`), par exemple à l'issue de négociations locales.
+
+Exemple (fictif) :
+
+```xml
+<d2LogicalModel modelBaseVersion="1.0">
+  <payloadPublication>
+    <trafficRegulation>
+      <trafficRegulationFromCompetentAuthorities>
+        <trafficRegulationOrder>
+          <description>Arrêté N° ABC d'une certaine date</description>
+          <issuingAuthority>Mairie de Savennay (44)</issuingAuthority>
+          <reason>roadworks</reason>
+          <regulationId>un identifiant unique</regulationId>
+          <status>madeAndImplemented</status>
+          <validityByOrder>
+            <!-- Noeud `Validity` décrivant la validité définie par l'arrêté -->
+          </validityByOrder>
+          <implementedValidity>
+            <!-- Noeud `Validity` décrivant la validité effective -->
+          </implementedValidity>
+          <locationByOrder>
+            <!-- Noeud `LocationReference` décrivant la localisation géographique définie par l'arrêté -->
+          </locationByOrder>
+          <implementedLocation>
+            <!-- Noeud `LocationReference` décrivant la localisation géographique effective -->
+          </implementedLocation>
+          <trafficRegulation>
+            <!-- Description de la réglementation -->
+            <!-- NB: Il peut y avoir plusieurs noeuds de ce type -->
+          </trafficRegulation>
+          <legalBasis>
+            <!-- Pourrait contenir les "Vu ..." sauf que DATEX II n'autorise qu'une seule `legalBasis` -->
+            <name>Loi machin-bidule du Code Civil</name>
+            <date>1987-08-03</date>
+          <legalBasis>
+        </trafficRegulationOrder>
+      </trafficRegulationFromCompetentAuthorities>
+    </trafficRegulation>
+  </payloadPublication>
+</d2LogicalModel>
+```
+
+### En savoir plus
+
+Consulter la documentation en prose de DATEX II :
+
+* [Package `Common`](https://docs.datex2.eu/common/index.html)
+* [Package `LocationReferencing`](https://docs.datex2.eu/location/index.html)
+* [Package `Situation`](https://docs.datex2.eu/situation/index.html)
+* [Package `TrafficRegulation`](https://docs.datex2.eu/trafficregulation/index.html)
+
+Explorer le standard au format JSONSchema : voir [`DATEXII_3_Profile.zip`](https://kdrive.infomaniak.com/app/share/184671/ed6c1eb4-7e97-4c1e-88f1-4ec998a94da8).
+
+Ce fichier a été obtenu comme suit :
+
+* Accéder au [Webtool](https://webtool.datex2.eu/)
+* "1. Source" - Choisir DATEX II v3.3 ou v3.2.
+* "2. Selection file" - Cliquer sur Next.
+* "3. Profile selection" - Choisir par exemple "C. SRTI" (Safety-Related Traffic Information).  
+  Pour mémo :
+  * MMTIS = Multi-Modal Travel Information Services, du nom du [règlement européen délégué 2017/1926, dit "règlement MMTIS"](https://www.utp.fr/actualite/ce-que-dit-le-reglement-europeen-mmtis)
+  * RTTI = Real-Time Traffic Information
+  * SRTI = Safety-Related Traffic Information
+* "4. Profile Location" - Choisir par exemple `PointLocation` et `LinearLocation` (événements ou réglementation concernant des lieux ponctuels ou des routes).
+* "5. Sélection" _(Après un temps de chargement)_ Cocher `SituationPublication` et `TrafficRegulationPublication`.
+* "6. Options" Choisir JSON Schema.
 
 ## CEREMA
 
