@@ -51,5 +51,5 @@ Proposition de schéma de DB DiaLog
   Period "1,1" -- "1,N" Regulation : exception
   ZFE "1,1" -- "0,1" Regulation : concerne
   Incident "1,1" -- "0,1" Regulation : appartient à
-  Vehicle "0,N" -- "1,N" Incident : concerne
+  Vehicle "1,N" -- "0,N" Incident : concerne
 ```
