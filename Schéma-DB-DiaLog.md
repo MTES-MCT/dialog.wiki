@@ -35,7 +35,7 @@ Proposition de schéma de DB DiaLog
     end_date: datetime
   }
 
-  class Vehicle {
+  class VehicleCharacteristics {
     id: uuid
     type: enum
     weight: int
@@ -65,5 +65,5 @@ Proposition de schéma de DB DiaLog
   Period "0,1" -- "1,N" Regulation : exception
   ZFE "1,1" -- "0,1" Regulation
   Incident "1,1" -- "0,1" Regulation
-  Vehicle "1,N" -- "0,N" Incident
+  VehicleCharacteristics "1,N" -- "0,N" Incident
 ```
