@@ -53,7 +53,7 @@ Proposition de schéma de DB DiaLog
 
   class Incident {
     id: uuid
-    type: string
+    type: enum
     geom: string
     direction: enum
     street: string
