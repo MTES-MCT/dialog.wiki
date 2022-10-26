@@ -23,7 +23,7 @@ Proposition de schéma de DB DiaLog
   class Regulation {
     id: uuid
     reference: string
-    object: string
+    name: string
     uri: string
     create_at: datetime
   }
