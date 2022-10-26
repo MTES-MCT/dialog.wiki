@@ -63,7 +63,7 @@ Proposition de schéma de DB DiaLog
   User "1,1" -- "1,N" City
   Regulation "1,1" -- "1,N" City
   Period "1,1" -- "1,N" Regulation : valid
-  Period "1,1" -- "1,N" Regulation : exception
+  Period "0,1" -- "1,N" Regulation : exception
   ZFE "1,1" -- "0,1" Regulation
   Incident "1,1" -- "0,1" Regulation
   Vehicle "1,N" -- "0,N" Incident
