@@ -10,6 +10,11 @@ Proposition de schéma de DB DiaLog
      email: string
   }
 
+  class Metropolis {
+     id: uuid
+     name: string
+  }
+
   class City {
     id: uuid
     name: string
@@ -54,6 +59,7 @@ Proposition de schéma de DB DiaLog
     street: string
   }
 
+  User "1,1" -- "1,N" City 
   User "1,1" -- "1,N" City : être dans
   Regulation "1,1" -- "1,N" City : être dans
   Period "1,1" -- "1,N" Regulation : valid
