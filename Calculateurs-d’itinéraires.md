@@ -1,1 +1,0 @@
-_Obsolète_ - Voir [Modélisation](https://github.com/MTES-MCT/dialog/wiki/Modélisation)
