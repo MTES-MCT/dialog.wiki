@@ -32,13 +32,6 @@ Le modèle de données est structuré "à l'ancienne", en _packages_ et en _clas
 
 Le modèle de données est fortement normalisé : nombreuses entités imbriquées les unes dans les autres (_nested_).
 
-Il y a 4 _packages_ notables : 
-
-* [`Common`](https://docs.datex2.eu/common/index.html) : format d'une `payloadPublication`, validité, période, types de données... ;
-* [`LocationReferencing`](https://docs.datex2.eu/location/index.html) : localisations ;
-* [`Situation`](https://docs.datex2.eu/situation/index.html) : événements routiers ; 
-* [`TrafficRegulation`](https://docs.datex2.eu/trafficregulation/index.html) : réglementation de circulation).
-
 En pratique, un message dit "au format DATEX II" est une arborescence XML contenant un noeud `payloadPublication` :
 
 ```xml
@@ -48,6 +41,15 @@ En pratique, un message dit "au format DATEX II" est une arborescence XML conten
   </payloadPublication>
 </d2LogicalModel>
 ```
+
+Le contenu acceptable d'un noeud `payloadPublication` est défini dans les différents _packages_.
+
+Il y a 4 _packages_ notables : 
+
+* [`Common`](https://docs.datex2.eu/common/index.html) : format des messages, périodes de validité ([`Validity`](https://docs.datex2.eu/common/validity.html)), véhicules ([`Vehicle`](https://docs.datex2.eu/common/vehicle.html), [`VehicleCharacteristics`](https://docs.datex2.eu/common/vehiclecharacteristics.html)), types de données... ;
+* [`LocationReferencing`](https://docs.datex2.eu/location/index.html) : localisations et les différents formats supportés ;
+* [`Situation`](https://docs.datex2.eu/situation/index.html) : événements routiers ; 
+* [`TrafficRegulation`](https://docs.datex2.eu/trafficregulation/index.html) : réglementation de circulation).
 
 #### `SituationPublication` - Evénements routiers
 
