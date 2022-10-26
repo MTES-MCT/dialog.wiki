@@ -46,10 +46,10 @@ Proposition de schéma de DB DiaLog
     street: string
   }
 
-  Regulation "1,1" --o "1,N" City : être dans
-  Period "1,1" --o "1,N" Regulation : valid
-  Period "1,1" --o "1,N" Regulation : exception
-  ZFE "1,1" --o "0,1" Regulation : a
-  Incident "1,1" --o "0,1" Regulation : avoir
-  Vehicle "0,N" --o "0,N" Incident : avoir
+  Regulation "1,1" --> "1,N" City : être dans
+  Period "1,1" --> "1,N" Regulation : valid
+  Period "1,1" --> "1,N" Regulation : exception
+  ZFE "1,1" --> "0,1" Regulation : a
+  Incident "1,1" --> "0,1" Regulation : avoir
+  Vehicle "0,N" --> "0,N" Incident : avoir
 ```
