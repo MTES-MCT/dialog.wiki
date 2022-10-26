@@ -25,7 +25,7 @@ Proposition de schéma de DB DiaLog
     reference: string
     name: string
     uri: string
-    create_at: datetime
+    created_at: datetime
   }
 
   class Period {
