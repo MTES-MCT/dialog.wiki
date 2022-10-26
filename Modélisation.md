@@ -55,7 +55,7 @@ Pour un événement routier, appelé `SituationPublication`, le noeud `payloadPu
 
 Ce type de message peut être intéressant car l'événement routier peut être causé par des travaux (`roadworks`).
 
-Voici un exemple de `SituationPublication` tiré de la documentation TomTom. Il décrit un cas de circulation anormalement lente (18 km/h), en voie de congestion et occasionnant un retard de 1min34s (94s) le 12 décembre 2015 à 9h03 sur lz segment de route identifié par la référence [OpenLR](https://en.wikipedia.org/wiki/OpenLR) `CweksCU8dxt9DP8AAmQcSRE=` (visualiser avec [TomTom OpenLR Decoder](https://demo.tomtom.com/) : c'est une route en sortie du village de Hattorf, en Allemagne).
+Voici un exemple de `SituationPublication` tiré de la documentation TomTom. Il décrit un cas de circulation anormalement lente (18 km/h), en voie de congestion et occasionnant un retard de 1min34s (94s) le 12 décembre 2015 à 9h03 sur le segment de route identifié par la référence [OpenLR](https://en.wikipedia.org/wiki/OpenLR) `CweksCU8dxt9DP8AAmQcSRE=` (visualiser avec [TomTom OpenLR Decoder](https://demo.tomtom.com/) : c'est une route en sortie du village de Hattorf, en Allemagne).
 
 ```xml
 <d2LogicalModel modelBaseVersion="1.0">
