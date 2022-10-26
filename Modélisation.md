@@ -8,13 +8,13 @@ Cette page synthétise les recherches techniques sur la modélisation existante,
 
 ## DATEX II :white_circle:
 
-[Site web](https://datex2.eu/) | [Documentation](https://docs.datex2.eu/)
+[Site web](https://datex2.eu/) | [Documentation](https://docs.datex2.eu/) | [Webtool](https://webtool.datex2.eu/) | [Introduction vidéo](https://www.youtube.com/watch?v=rTUOaNRwha8)
 
-Standard européen d'échange de données relatives au trafic routier
+Standard européen d'échange de données relatives au trafic routier.
 
-Page d'intérêt : [`TrafficRegulation`](https://docs.datex2.eu/trafficregulation/index.html) - Modélisation de réglementation routière, notamment émanant d'autorités compétentes
+Il est par exemple [utilisé par TomTom](https://developer.tomtom.com/intermediate-traffic-service/documentation/service/tomtom-traffic-incidents-intermediate-service-datex-ii#response-example) pour mettre à disposition des données d'incidents routiers, ou [par HERE](https://developer.here.com/documentation/traffic-data-service/dev_guide/index.html) pour une API "avancée" de données de trafic routier.
 
-**TODO** : étudier la modélisation proposée par `TrafficRegulation`
+TODO
 
 ## CEREMA
 
