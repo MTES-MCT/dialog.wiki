@@ -82,4 +82,7 @@ Proposition de schéma de DB DiaLog
   RoadworksRegulation "1,1" -- "0,1" RegulationOrder
   ValidityException "1,1" -- "0,1" RoadworksRegulation
   ValidityException "0,1" -- "1,1" VehicleCharacteristics
+  Period "0,1" -- "1,1" DayWeekMonth
+  Period "0,1" -- "1,1" TimePeriodOfDay
+  Period "0,1" -- "1,1" SpecificDay
 ```
