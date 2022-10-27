@@ -57,6 +57,23 @@ Proposition de schéma de DB DiaLog
      operator: string
   }
 
+  class SpecificDay {
+
+  }
+
+  class TimePeriodOfDay {
+     id: uuid
+     start_time: int
+     end_time: int
+  }
+
+  class DayWeekMonth {
+     id: uuid
+     applicableDay: int
+     applicableMonth: int
+  }
+ 
+
   User "1,N" -- "1,N" Organization
   RegulationOrder "1,1" -- "1,N" Organization
   Period "1,1" -- "1,N" RegulationOrder : valid
