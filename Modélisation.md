@@ -160,7 +160,7 @@ Exemple (fictif) :
             <!-- Pourrait contenir les "Vu ..." sauf que DATEX II n'autorise qu'une seule `legalBasis` -->
             <name>Loi machin-bidule du Code Civil</name>
             <date>1987-08-03</date>
-          <legalBasis>
+          </legalBasis>
         </trafficRegulationOrder>
       </trafficRegulationFromCompetentAuthorities>
     </trafficRegulation>
