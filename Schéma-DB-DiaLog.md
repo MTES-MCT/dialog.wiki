@@ -27,6 +27,8 @@ Proposition de schéma de DB DiaLog
   class Period {
     id: uuid
     name: string
+    start_date: datetime
+    end_date: datetime
   }
 
   class VehicleCharacteristics {
