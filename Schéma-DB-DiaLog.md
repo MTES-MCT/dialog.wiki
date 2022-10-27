@@ -3,53 +3,53 @@ Proposition de schéma de DB DiaLog
 ```mermaid
   classDiagram
   class User {
-     id: uuid
-     first_name: string
-     last_name: string
-     email: string
+     id*: uuid
+     first_name: varchar(255)
+     last_name: varchar(255)
+     email: varchar(255)
   }
 
   class Organization {
-     siret: $siret
-     name: string
+     siret*: varchar(255)
+     name: varchar(255)
   }
 
   class RegulationOrder {
-    id: uuid
-    reference: string
-    name: string
-    uri: string
+    id*: uuid
+    reference: varchar(255)
+    name: varchar(255)
+    uri: varchar(255)
     created_at: datetime
     status: enum
     geom: string
   }
 
   class Period {
-    id: uuid
-    name: string
+    id*: uuid
+    name: varchar(255)
     start_date: datetime
     end_date: datetime
   }
 
   class VehicleCharacteristics {
-    id: uuid
+    id*: uuid
     type: enum
-    weight: int
-    height: int
-    length: int
-    width: int
+    weight: integer
+    height: integer
+    length: integer
+    width: integer
   }
 
   class TrafficRegulation {
-    id: uuid
-    type: string
-    critair?: string
+    id*: uuid
+    type: enum
+    critair?: varchar(255)
     direction: enum
   }
 
   class RegulationCondition {
     id: uuid
-    negate: bool
+    negate: boolean
   }
 
   class Location {
@@ -64,14 +64,14 @@ Proposition de schéma de DB DiaLog
 
   class TimePeriodOfDay {
      id: uuid
-     start_time: int
-     end_time: int
+     start_time: integer
+     end_time: integer
   }
 
   class DayWeekMonth {
      id: uuid
-     applicableDay: int
-     applicableMonth: int
+     applicableDay: integer
+     applicableMonth: integer
   }
 
   User "1,N" -- "1,N" Organization
