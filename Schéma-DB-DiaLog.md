@@ -57,7 +57,8 @@ Proposition de schéma de DB DiaLog
   }
 
   class SpecificDay {
-
+     id: uuid
+     type: enum
   }
 
   class TimePeriodOfDay {
@@ -71,7 +72,6 @@ Proposition de schéma de DB DiaLog
      applicableDay: int
      applicableMonth: int
   }
- 
 
   User "1,N" -- "1,N" Organization
   RegulationOrder "1,1" -- "1,N" Organization
