@@ -53,7 +53,6 @@ Proposition de schéma de DB DiaLog
   class ValidityException {
      id: uuid
      geom: string
-     operator: string
   }
 
   class SpecificDay {
