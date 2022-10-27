@@ -124,7 +124,7 @@ v2
     street: string
   }
 
-  User "1,1" -- "1,N" Organization
+  User "1,N" -- "1,N" Organization
   RegulationOrder "1,1" -- "1,N" Organization
   Period "1,1" -- "1,N" RegulationOrder : valid
   Period "0,1" -- "1,N" RegulationOrder : exception
