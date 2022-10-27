@@ -4,21 +4,21 @@ Proposition de schéma de DB DiaLog
   classDiagram
   class User {
      id*: uuid
-     first_name: varchar(255)
-     last_name: varchar(255)
-     email: varchar(255)
+     first_name: varchar[255]
+     last_name: varchar[255]
+     email: varchar[255]
   }
 
   class Organization {
-     siret*: varchar(255)
-     name: varchar(255)
+     siret*: char[25]
+     name: varchar[255]
   }
 
   class RegulationOrder {
     id*: uuid
-    reference: varchar(255)
-    name: varchar(255)
-    uri: varchar(255)
+    reference: varchar[255]
+    name: varchar[255]
+    uri: varchar[255]
     created_at: datetime
     status: enum
     geom: string
@@ -26,7 +26,7 @@ Proposition de schéma de DB DiaLog
 
   class Period {
     id*: uuid
-    name: varchar(255)
+    name: varchar[255]
     start_date: datetime
     end_date: datetime
   }
@@ -43,7 +43,7 @@ Proposition de schéma de DB DiaLog
   class TrafficRegulation {
     id*: uuid
     type: enum
-    critair?: varchar(255)
+    critair?: tinyint
     direction: enum
   }
 
