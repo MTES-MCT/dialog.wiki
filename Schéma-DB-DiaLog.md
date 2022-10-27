@@ -50,11 +50,7 @@ Proposition de schéma de DB DiaLog
   class RegulationCondition {
     id: uuid
     negate: boolean
-  }
-
-  class Location {
-     id: uuid
-     geom: string
+    geom?: string
   }
 
   class SpecificDay {
@@ -79,7 +75,6 @@ Proposition de schéma de DB DiaLog
   Period "1,1" -- "0,N" RegulationOrder
   Period "0,1" -- "0,1" RegulationCondition
   TrafficRegulation "1,1" -- "0,1" RegulationOrder
-  Location "1,1" -- "0,1" RegulationCondition
   RegulationCondition "0,1" -- "1,1" VehicleCharacteristics
   TrafficRegulation "0,n" -- "1,1" RegulationCondition
   Period "0,1" -- "1,1" DayWeekMonth
