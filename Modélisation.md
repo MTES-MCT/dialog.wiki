@@ -2,10 +2,6 @@ Cette page synthétise les recherches techniques sur la modélisation existante,
 
 # Standards et précédents
 
-## GTFS :white_circle: 
-
-[Site web](https://gtfs.org/)
-
 ## DATEX II
 
 [Site web](https://datex2.eu/) | [Documentation](https://docs.datex2.eu/) | [Webtool](https://webtool.datex2.eu/) | [Introduction vidéo](https://www.youtube.com/watch?v=rTUOaNRwha8)
@@ -196,6 +192,18 @@ Ce fichier a été obtenu comme suit :
 * "4. Profile Location" - Choisir par exemple `PointLocation` et `LinearLocation` (événements ou réglementation concernant des lieux ponctuels ou des routes).
 * "5. Sélection" _(Après un temps de chargement)_ Cocher `SituationPublication` et `TrafficRegulationPublication`.
 * "6. Options" Choisir JSON Schema.
+
+## GTFS
+
+[Site web](https://gtfs.org/) | [Flux d'exemple](https://developers.google.com/transit/gtfs/examples/gtfs-feed) | [Référence](https://developers.google.com/transit/gtfs/reference)
+
+_General Transit Feed Specification_
+
+Standard _de facto_ pour les horaires de transport en commun et les données géographiques associées. Se décompose en [GTFS statique](https://developers.google.com/transit/gtfs) (= GTFS) et [GTFS-realtime](https://developers.google.com/transit/gtfs-realtime). Un flux GTFS statique expose des données dans des fichiers CSV, tandis qu'un flux GTFS temps réel les expose par protocol buffers.
+
+GTFS statique ne couvre pas le champs de la réglementation.
+
+GTFS temps réel permet de publier des `Alert` (voir [gtfs-realtime.proto](https://developers.google.com/static/transit/gtfs-realtime/gtfs-realtime.proto)). Une alerte décrit un incident ayant une `Cause`, par exemple `CONSTRUCTION`, et un `Effect` (impact), par exemple `NO_SERVICE` (arrêt non-desservi). Il n'est pas fait mention de la réglementation dans cette modélisation.
 
 ## CEREMA
 
