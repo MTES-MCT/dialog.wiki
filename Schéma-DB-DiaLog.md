@@ -81,3 +81,5 @@ Proposition de schéma de DB DiaLog
   Period "0,1" -- "1,1" TimePeriodOfDay
   Period "0,1" -- "1,1" SpecificDay
 ```
+
+Todo : ConditionSet
