@@ -22,13 +22,14 @@ Proposition de schéma de DB DiaLog
     uri: string
     created_at: datetime
     status: enum
+    geom: string
   }
 
   class Period {
     id: uuid
     name: string
     start_date: datetime
-    end_date: datetime
+    end_date: da1,0tetime
   }
 
   class VehicleCharacteristics {
@@ -43,7 +44,6 @@ Proposition de schéma de DB DiaLog
   class ZFE {
     id: uuid
     critair: string
-    geom: string
   }
 
   class RoadworksRegulation {
