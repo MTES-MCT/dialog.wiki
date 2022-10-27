@@ -48,9 +48,12 @@ Proposition de schéma de DB DiaLog
 
   class RoadworksRegulation {
     id: uuid
-    validGeom: string
-    exceptionGeom: string
     direction: enum
+  }
+
+  class ValidityException {
+     id: uuid
+     geom: string
   }
 
   User "1,N" -- "1,N" Organization
