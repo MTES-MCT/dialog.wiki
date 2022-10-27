@@ -48,9 +48,8 @@ Proposition de schéma de DB DiaLog
 
   class RoadworksRegulation {
     id: uuid
-    direction: enum
-    street: string
-    geom: string
+    validGeom: string
+    exceptionGeom: string
   }
 
   User "1,N" -- "1,N" Organization
