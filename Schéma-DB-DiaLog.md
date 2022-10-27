@@ -50,7 +50,7 @@ Proposition de schéma de DB DiaLog
     id: uuid
     validGeom: string
     exceptionGeom: string
-    direction: string
+    direction: enum
   }
 
   User "1,N" -- "1,N" Organization
