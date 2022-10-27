@@ -94,7 +94,7 @@ v2
     name: string
     uri: string
     created_at: datetime
-    geom: string
+    status: enum
   }
 
   class Period {
@@ -116,12 +116,14 @@ v2
   class ZFE {
     id: uuid
     critair: string
+    geom: string
   }
 
   class RoadworksRegulation {
     id: uuid
     direction: enum
     street: string
+    geom: string
   }
 
   User "1,N" -- "1,N" Organization
