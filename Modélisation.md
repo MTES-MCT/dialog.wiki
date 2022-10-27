@@ -287,3 +287,46 @@ Pour plus d'informations, se référer à la [documentation](https://developers.
 ## Apple Maps
 
 ## TomTom
+
+# Analyse d'arrêtés
+
+Arrêt N° 2020P19283 de la commune de Paris
+
+* Article 1 : "Le transit dans Paris des véhicules affectés au transport de marchandises est interdit tous les jours, sauf sur le boulevard périphérique, les boulevards des Maréchaux et des voies transversales qui les relient"
+* Article 2 :
+  * "La circulation dans Paris de véhicules de transport de marchandises dont la longueur est strictement supérieure à 16.5 mètres est interdite."
+  * "La circulation, l'arrêt et le stationnement des véhicules affectés à la livraison ou à l'enlèvement de marchandises sur la voie publique et dont la longueur est strictement supérieure à 12 mètres et inférieure ou égale à 16.5 mètres sont interdits dans toutes les voies et emplacements aménagés sur le domaine public routier, hormis de 22 heures à 7 heures."
+  * "La longueur à considérer pour les véhicules articulés est celle de la remorque et du véhicule tracteur."
+* Article 4 :
+  * "[...] [L]es interdictions indiquées à l'article 2 du présent arrêté ne sont pas applicables aux véhicules suivants :
+    * véhicules d'approvisionnement des marchés ;
+    * véhicules effectuant des livraisons de farine ;
+    * citernes ;
+    * véhicules porte-voitures ;
+    * véhicules de déménagement ;
+    * véhicules transportant des matériaux destinés aux chantiers ou en provenant ;
+    * véhicules destinés à l'entretien de la voirie ou à la collecte des déchets dans le cadre de leurs missions ;
+    * véhicules de transports de fonds ;
+    * véhicules effectuant du transport exceptionnel [...] et munis d'une autorisation préfectorale."
+* Article 5 : "Des dérogations exceptionnelles aux disposisitions du présent arrêté peuvent être accordées par le Préfet de Police [...]."
+* Article 7 : "L'arrêté municipal n° [...] et l'arrêté préfectoral n° [...] sont abrogés."
+
+Arrêt de la commune de Carros, article 4
+
+* "Pour tous les autres véhicules, autocars et poids lourds, la circulation est également libre dans les deux sens dans toutes les artères de la ville sauf dérogations du chapitre III, et restrictions ci-après :
+
+  1/ Poids limité  
+  L'accès est interdit aux véhicules dont le poids total en charge est supérieur à 19 tonnes, sauf aux véhicules de service, sur les voies suivantes :  
+  Toutes les rues du centre ville  
+  Chemin des BARAQUES  
+  Chemin de BONVILLARS  
+  Chemin de la CALADE  
+  [...]  
+  Bolevard COLLE BELLE  
+  Chemin de la CULASSE  
+  [...]"
+
+Arrêt du 11 janvier 1979 de la commune de Le Rove
+
+* Article 1 : "La circulation des véhicules poids lourds de plus de 3 T 5 ainsi que ceux transportant des matières dangereuses est interdite dans la traversée du village dans la partie comprise entre la R.N. 568 B entrée Est par l'Avenue Jean Jaurès - Avenue Joliot Curie et Rue de Douard à l'Ouest."
+* Article 2 : "Par dérogation aux prescriptions susvisées, seuls les véhicules de plus de 3 T 5 effectuant des livraisons ainsi que ceux transportant du gaz ou des carburants destinés au ravitaillement des administrés seront autorisés à utiliser les voies de l'agglomération."
