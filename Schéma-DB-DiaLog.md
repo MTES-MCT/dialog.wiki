@@ -54,6 +54,7 @@ Proposition de schéma de DB DiaLog
   class ValidityException {
      id: uuid
      geom: string
+     operator: string
   }
 
   User "1,N" -- "1,N" Organization
