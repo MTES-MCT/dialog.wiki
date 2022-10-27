@@ -40,17 +40,19 @@ Proposition de schéma de DB DiaLog
     width: int
   }
 
-  class ZFE {
+  class TrafficRegulation {
     id: uuid
-    critair: string
-  }
-
-  class RoadworksRegulation {
-    id: uuid
+    type: string
+    critair?: string
     direction: enum
   }
 
-  class ValidityException {
+  class RegulationCondition {
+    id: uuid
+    negate: bool
+  }
+
+  class Location {
      id: uuid
      geom: string
   }
@@ -74,12 +76,12 @@ Proposition de schéma de DB DiaLog
 
   User "1,N" -- "1,N" Organization
   RegulationOrder "1,1" -- "1,N" Organization
-  Period "1,1" -- "1,N" RegulationOrder : valid
-  Period "0,1" -- "1,N" RegulationOrder : exception
-  ZFE "1,1" -- "0,1" RegulationOrder
-  RoadworksRegulation "1,1" -- "0,1" RegulationOrder
-  ValidityException "1,1" -- "0,1" RoadworksRegulation
-  ValidityException "0,1" -- "1,1" VehicleCharacteristics
+  Period "1,1" -- "0,N" RegulationOrder
+  Period "0,1" -- "0,1" RegulationCondition
+  TrafficRegulation "1,1" -- "0,1" RegulationOrder
+  Location "1,1" -- "0,1" RegulationCondition
+  RegulationCondition "0,1" -- "1,1" VehicleCharacteristics
+  TrafficRegulation "0,n" -- "1,1" RegulationCondition
   Period "0,1" -- "1,1" DayWeekMonth
   Period "0,1" -- "1,1" TimePeriodOfDay
   Period "0,1" -- "1,1" SpecificDay
