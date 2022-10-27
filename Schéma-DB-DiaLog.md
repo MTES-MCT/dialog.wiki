@@ -48,24 +48,24 @@ Proposition de schéma de DB DiaLog
   }
 
   class RegulationCondition {
-    id: uuid
+    id*: uuid
     negate: boolean
     geom?: string
   }
 
   class SpecificDay {
-     id: uuid
+     id*: uuid
      type: enum
   }
 
   class TimePeriodOfDay {
-     id: uuid
+     id*: uuid
      start_time: integer
      end_time: integer
   }
 
   class DayWeekMonth {
-     id: uuid
+     id*: uuid
      applicableDay: integer
      applicableMonth: integer
   }
