@@ -61,7 +61,6 @@ Proposition de schéma de DB DiaLog
   Period "1,1" -- "1,N" RegulationOrder : valid
   Period "0,1" -- "1,N" RegulationOrder : exception
   ZFE "1,1" -- "0,1" RegulationOrder
-  VehicleCharacteristics "1,N" -- "0,N" RegulationOrder
   RoadworksRegulation "1,1" -- "0,1" RegulationOrder
   ValidityException "1,1" -- "0,1" RoadworksRegulation
   ValidityException "0,1" -- "1,1" VehicleCharacteristics
