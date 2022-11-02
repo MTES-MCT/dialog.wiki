@@ -1,1 +1,3 @@
-Welcome to the dialog wiki!
+Bienvenue sur le wiki technique de DiaLog.
+
+Ce wiki a vocation à accueillir de la documentation et de la recherche technique autour des données de réglementation de circulation.
