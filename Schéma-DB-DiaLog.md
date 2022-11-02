@@ -1,5 +1,7 @@
 Proposition de schéma de DB DiaLog
 
+([Modifier avec Mermaid Live Editor](https://mermaid.live/edit))
+
 ```mermaid
   classDiagram
   class User {
