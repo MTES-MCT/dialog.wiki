@@ -1,5 +1,7 @@
 Proposition de schéma de DB DiaLog
 
+La modélisation se veut compatible avec [DATEX II](https://docs.datex2.eu/).
+
 ([Modifier avec Mermaid Live Editor](https://mermaid.live/edit))
 
 ```mermaid
@@ -13,6 +15,11 @@ class User {
 class Organization {
     siret*: char[14]
     name: varchar[255]
+}
+
+class RegulationOrderRecord {
+    id*: uuid
+    created_at: datetime
 }
 
 class RegulationOrder {
@@ -89,7 +96,8 @@ class DayWeekMonth {
 }
 
 User "1..N" <--> "1..N" Organization
-Organization "1..N" <-- "1" RegulationOrder
+Organization "1..N" <-- "1" RegulationOrderRecord
+RegulationOrderRecord "1" <-- "1" RegulationOrder
 RegulationOrder "0..1" <-- "1" Period : validityByOrder
 RegulationOrder "1..N" <-- "1" TrafficRegulation : trafficRegulations
 TrafficRegulation "0..1" <-- "1" RegulationCondition : condition
