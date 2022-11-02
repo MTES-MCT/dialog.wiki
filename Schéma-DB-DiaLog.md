@@ -3,20 +3,124 @@ Proposition de schéma de DB DiaLog
 ([Modifier avec Mermaid Live Editor](https://mermaid.live/edit))
 
 ```mermaid
-  classDiagram
-  class User {
-     id*: uuid
-     first_name: varchar[255]
-     last_name: varchar[255]
-     email: varchar[255]
-  }
+classDiagram
+direction TB
 
-  class Organization {
-     siret*: char[25]
-     name: varchar[255]
-  }
+class User {
+    id*: uuid
+}
 
-  class RegulationOrder {
+class Organization {
+    siret*: char[14]
+    name: varchar[255]
+}
+
+class RegulationOrder {
+    id*: uuid
+    description: text
+    issuing_authority: varchar[255]
+    regulation_id: varchar[255]
+    status: enum
+    location?: geometry
+}
+
+class TrafficRegulation {
+    id*: uuid
+    type: enum
+}
+
+class RegulationCondition {
+    id*: uuid
+    negate?: boolean
+}
+
+class ValidityCondition {
+    id*: uuid
+}
+
+class VehicleCondition {
+    id*: uuid
+}
+
+class VehicleCharacteristics {
+    id*: uuid
+    type: enum
+    max_weight_t?: float
+    max_height_m?: float
+    max_length_m?: float
+    max_width_m?: float
+    vehicle_usage?: enum
+    critair?: tinyint
+}
+%% DATEX II: VehicleCharacteristics.critair := Emissions.emissionClassificationOther
+
+class LocationCondition {
+    id*: uuid
+    location: geometry
+}
+
+class ConditionSet {
+    id*: uuid
+    operator: enum["and", "or", "xor"]
+}
+
+class Period {
+    id*: uuid
+    name: varchar[255]
+    start_date: datetime
+    end_date: datetime
+}
+
+class SpecificDay {
+    id*: uuid
+    type: enum
+}
+
+class TimePeriodOfDay {
+    id*: uuid
+    start_time: integer
+    end_time: integer
+}
+
+class DayWeekMonth {
+    id*: uuid
+    applicableDay: integer
+    applicableMonth: integer
+}
+
+User "1..N" <--> "1..N" Organization
+Organization "1..N" <-- "1" RegulationOrder
+RegulationOrder "0..1" <-- "1" Period : validityByOrder
+RegulationOrder "1..N" <-- "1" TrafficRegulation : trafficRegulations
+TrafficRegulation "0..1" <-- "1" RegulationCondition : condition
+RegulationCondition "0..1" <-- "1" ConditionSet : conditionSet
+RegulationCondition "0..1" --> "1..N" ConditionSet : conditions
+RegulationCondition "0..1" <-- "1" VehicleCondition : vehicleCondition
+VehicleCondition "1" <-- "1" VehicleCharacteristics : vehicleCharacteristics
+RegulationCondition "0..1" <-- "1" ValidityCondition : validityCondition
+ValidityCondition "1" <-- "1" Period : validityByOrder
+RegulationCondition "0..1" <-- "1" LocationCondition : locationCondition
+Period "0..1" <-- "1" DayWeekMonth
+Period "0..1" <-- "1" TimePeriodOfDay
+Period "0..1" <-- "1" SpecificDay
+```
+
+<details>
+<summary>Voir l'ancienne version</summary>
+
+```mermaid
+classDiagram
+
+class User {
+    id*: uuid
+}
+
+class Organization {
+    siret*: char[14]
+    name: varchar[255]
+}
+
+class RegulationOrder {
     id*: uuid
     reference: varchar[255]
     name: varchar[255]
@@ -24,64 +128,64 @@ Proposition de schéma de DB DiaLog
     created_at: datetime
     status: enum
     geom: string
-  }
+}
 
-  class Period {
+class Period {
     id*: uuid
     name: varchar[255]
     start_date: datetime
     end_date: datetime
-  }
+}
 
-  class VehicleCharacteristics {
+class VehicleCharacteristics {
     id*: uuid
     type: enum
     weight: integer
     height: integer
     length: integer
     width: integer
-  }
+}
 
-  class TrafficRegulation {
+class TrafficRegulation {
     id*: uuid
     type: enum
     critair?: tinyint
     direction: enum
-  }
+}
 
-  class RegulationCondition {
+class RegulationCondition {
     id*: uuid
     negate: boolean
     geom?: string
-  }
+}
 
-  class SpecificDay {
-     id*: uuid
-     type: enum
-  }
+class SpecificDay {
+    id*: uuid
+    type: enum
+}
 
-  class TimePeriodOfDay {
-     id*: uuid
-     start_time: integer
-     end_time: integer
-  }
+class TimePeriodOfDay {
+    id*: uuid
+    start_time: integer
+    end_time: integer
+}
 
-  class DayWeekMonth {
-     id*: uuid
-     applicableDay: integer
-     applicableMonth: integer
-  }
+class DayWeekMonth {
+    id*: uuid
+    applicableDay: integer
+    applicableMonth: integer
+}
 
-  User "1,N" -- "1,N" Organization
-  RegulationOrder "1,1" -- "1,N" Organization
-  Period "1,1" -- "0,N" RegulationOrder
-  Period "0,1" -- "0,1" RegulationCondition
-  TrafficRegulation "1,1" -- "0,1" RegulationOrder
-  RegulationCondition "0,1" -- "1,1" VehicleCharacteristics
-  TrafficRegulation "0,n" -- "1,1" RegulationCondition
-  Period "0,1" -- "1,1" DayWeekMonth
-  Period "0,1" -- "1,1" TimePeriodOfDay
-  Period "0,1" -- "1,1" SpecificDay
+User "1,N" -- "1,N" Organization
+Organization "1,N" -- "1,1" RegulationOrder
+RegulationOrder "0,N" -- "1,1" Period
+RegulationOrder "1,N" -- "1,1" TrafficRegulation 
+TrafficRegulation "0,N" -- "1,1" RegulationCondition
+RegulationCondition "0,1" -- "1,1" VehicleCharacteristics
+RegulationCondition "0,1" -- "0,1" Period
+Period "0,1" -- "1,1" DayWeekMonth
+Period "0,1" -- "1,1" TimePeriodOfDay
+Period "0,1" -- "1,1" SpecificDay
 ```
 
-Todo : ConditionSet
+</details>
