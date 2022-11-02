@@ -1,12 +1,12 @@
 Proposition de schéma de DB DiaLog
 
-La modélisation se veut compatible avec [DATEX II](https://docs.datex2.eu/).
+La modélisation s'inspire de et se veut compatible avec [DATEX II](https://docs.datex2.eu/).
 
-En bref:
+En bref :
 
 * Un arrêté de circulation est représenté par un `RegulationOrder`.
 * Un arrêté peut définir une ou plusieurs réglementations `TrafficRegulation`.
-* Une réglementation se caractérise par un type (exemple : circulation interdite) et un jeu de conditions où elle s'applique. Les conditions sont organisés en un arbre d'opérations booléennes (ET, OU, XOR, NON).
+* Une réglementation se caractérise par un type (exemples : circulation interdite, itinéraire alternatif, stationnement interdit, etc) et un jeu de conditions où elle s'applique. Les conditions sont organisées en un arbre d'opérations booléennes (ET, OU, XOR, NON). Elles peuvent donc théoriquement refléter toute la richesse de la réglementation de circulation.
 * Les arrêtés sont édités par des utilisateurs au sein d'une organisation (métropole, département, commune, ...).
 
 ([Modifier avec Mermaid Live Editor](https://mermaid.live/edit))
