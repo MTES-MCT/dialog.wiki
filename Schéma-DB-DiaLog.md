@@ -41,14 +41,6 @@ class RegulationCondition {
     negate?: boolean
 }
 
-class ValidityCondition {
-    id*: uuid
-}
-
-class VehicleCondition {
-    id*: uuid
-}
-
 class VehicleCharacteristics {
     id*: uuid
     type: enum
@@ -95,22 +87,20 @@ class DayWeekMonth {
     applicable_month: integer
 }
 
-User "1..N" <--> "1..N" Organization
-Organization "1..N" <-- "1" RegulationOrderRecord
-RegulationOrderRecord "1" <-- "1" RegulationOrder
-RegulationOrder "0..1" <-- "1" Period : validity_by_order
-RegulationOrder "1..N" <-- "1" TrafficRegulation : regulations
-TrafficRegulation "0..1" <-- "1" RegulationCondition : condition
-RegulationCondition "0..1" <-- "1" ConditionSet : condition_set
-RegulationCondition "0..1" --> "1..N" ConditionSet : conditions
-RegulationCondition "0..1" <-- "1" VehicleCondition : vehicle_condition
-VehicleCondition "1" <-- "1" VehicleCharacteristics : vehicle_characteristics
-RegulationCondition "0..1" <-- "1" ValidityCondition : validity_condition
-ValidityCondition "1" <-- "1" Period : validity_by_order
-RegulationCondition "0..1" <-- "1" LocationCondition : location_condition
-Period "0..1" <-- "1" DayWeekMonth
-Period "0..1" <-- "1" TimePeriodOfDay
-Period "0..1" <-- "1" SpecificDay
+User "1..N" -- "1..N" Organization
+Organization "1..N" -- "1" RegulationOrderRecord
+RegulationOrderRecord "1" -- "1" RegulationOrder
+RegulationOrder "0..1" -- "1" Period : validity_by_order
+RegulationOrder "1..N" -- "1" TrafficRegulation : regulations
+TrafficRegulation "0..1" -- "1" RegulationCondition : condition
+RegulationCondition "0..1" -- "1" ConditionSet : condition_set
+RegulationCondition "0..1" -- "1..N" ConditionSet : conditions
+RegulationCondition "0..1" -- "1" VehicleCharacteristics : vehicle_condition
+RegulationCondition "0..1" -- "0..1" Period : validity_condition
+RegulationCondition "0..1" -- "1" LocationCondition : location_condition
+Period "0..1" -- "1" DayWeekMonth
+Period "0..1" -- "1" TimePeriodOfDay
+Period "0..1" -- "1" SpecificDay
 ```
 
 <details>
