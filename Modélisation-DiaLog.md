@@ -1,4 +1,4 @@
-Proposition de schéma de DB DiaLog
+Cette page contient une proposition de schéma de données pour DiaLog. Elle est destinée à structurer la base de données ainsi que le format d'échange.
 
 La modélisation s'inspire de et se veut compatible avec [DATEX II](https://docs.datex2.eu/).
 
