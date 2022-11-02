@@ -2,6 +2,13 @@ Proposition de schéma de DB DiaLog
 
 La modélisation se veut compatible avec [DATEX II](https://docs.datex2.eu/).
 
+En bref:
+
+* Un arrêté de circulation est représenté par un `RegulationOrder`.
+* Un arrêté peut définir une ou plusieurs réglementations `TrafficRegulation`.
+* Une réglementation se caractérise par un type (exemple : circulation interdite) et un jeu de conditions où elle s'applique. Les conditions sont organisés en un arbre d'opérations booléennes (ET, OU, XOR, NON).
+* Les arrêtés sont édités par des utilisateurs au sein d'une organisation (métropole, département, commune, ...).
+
 ([Modifier avec Mermaid Live Editor](https://mermaid.live/edit))
 
 ```mermaid
@@ -63,44 +70,52 @@ class ConditionSet {
     operator: enum["and", "or", "xor"]
 }
 
-class Period {
+class OverallPeriod {
     id*: uuid
-    name: varchar[255]
-    start_date: datetime
-    end_date?: datetime
+    overall_start_time: datetime
+    overall_end_time?: datetime
 }
 
-class SpecificDay {
+class Period {
     id*: uuid
-    type: enum
+    name?: varchar[255]
+    start_date?: datetime
+    end_date?: datetime
 }
 
 class TimePeriodOfDay {
     id*: uuid
-    start_time: integer
-    end_time: integer
+    start_time: time
+    end_time: time
 }
 
 class DayWeekMonth {
     id*: uuid
-    applicable_day: integer
-    applicable_month: integer
+    applicable_day: enum[]
+    applicable_month: enum[]
+}
+
+class SpecialDay {
+    id*: uuid
+    type: enum
 }
 
 User "1..N" -- "1..N" Organization
 Organization "1..N" -- "1" RegulationOrderRecord
 RegulationOrderRecord "1" -- "1" RegulationOrder
-RegulationOrder "0..1" -- "1" Period : validity_by_order
+RegulationOrder "0..1" -- "1" OverallPeriod : validity_by_order
 RegulationOrder "1..N" -- "1" TrafficRegulation : regulations
 TrafficRegulation "0..1" -- "1" RegulationCondition : condition
 RegulationCondition "0..1" -- "1" ConditionSet : condition_set
 RegulationCondition "0..1" -- "1..N" ConditionSet : conditions
 RegulationCondition "0..1" -- "1" VehicleCharacteristics : vehicle_condition
-RegulationCondition "0..1" -- "0..1" Period : validity_condition
+RegulationCondition "0..1" -- "0..1" OverallPeriod : validity_condition
 RegulationCondition "0..1" -- "1" LocationCondition : location_condition
-Period "0..1" -- "1" DayWeekMonth
-Period "0..1" -- "1" TimePeriodOfDay
-Period "0..1" -- "1" SpecificDay
+OverallPeriod "0..N" -- "1" Period : valid_period
+OverallPeriod "0..N" -- "1" Period : exception_period
+Period "0..N" -- "1" TimePeriodOfDay : recurring_time_period_of_day
+Period "0..N" -- "1" DayWeekMonth : recurring_day_week_month_period
+Period "0..N" -- "1" SpecialDay : recurring_special_day
 ```
 
 <details>
