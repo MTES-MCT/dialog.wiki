@@ -238,7 +238,7 @@ Exemple de [l'arrêté N° 2020P19283 relatif au transport de marchandises à Pa
               "negate": true,
               "location_condition": {
                 "id": "$uuid",
-                "location": "Boulevard périphérique, Boulevards des Maréchaux, et les voies transerversales qui les relient"
+                "location": "TODO: LineLocation correspondant à 'Boulevard périphérique, Boulevards des Maréchaux, et les voies transerversales qui les relient'"
               }
             },
             {
