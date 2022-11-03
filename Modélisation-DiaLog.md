@@ -248,7 +248,7 @@ Exemple de [l'arrêté N° 2020P19283 relatif au transport de marchandises à Pa
                 "id": "$uuid",
                 "vehicle_characteristics": {
                   "id": "$uuid",
-                  "type": "Approvisionnement des marchés, livraisons de farine, citernes, transport exceptionnel [...]"
+                  "type": "TODO: Quel(s) type(s) pour 'Approvisionnement des marchés, livraisons de farine, citernes, transport exceptionnel [...]' ?"
                 }
               }
             },
