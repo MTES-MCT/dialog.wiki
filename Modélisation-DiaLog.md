@@ -1,15 +1,17 @@
 Cette page contient une proposition de schéma de données pour DiaLog. Elle est destinée à structurer la base de données ainsi que le format d'échange.
 
-La modélisation s'inspire de et se veut compatible avec [DATEX II](https://docs.datex2.eu/).
+## Résumé
 
-En bref :
+La modélisation s'inspire fortement de [DATEX II](https://docs.datex2.eu/). Elle se veut compatible avec ce standard.
 
 * Un arrêté de circulation est représenté par un `RegulationOrder`.
-* Un arrêté peut définir une ou plusieurs réglementations `TrafficRegulation`.
+* Un arrêté peut définir une ou plusieurs réglementations (`TrafficRegulation`).
 * Une réglementation se caractérise par un type (exemples : circulation interdite, itinéraire alternatif, stationnement interdit, etc) et un jeu de conditions où elle s'applique. Les conditions sont organisées en un arbre d'opérations booléennes (ET, OU, XOR, NON). Elles peuvent donc théoriquement refléter toute la richesse de la réglementation de circulation.
 * Les arrêtés sont édités par des utilisateurs au sein d'une organisation (métropole, département, commune, ...).
 
-([Modifier avec Mermaid Live Editor](https://mermaid.live/edit))
+## Schéma
+
+[Modifier avec Mermaid Live Editor](https://mermaid.live)
 
 ```mermaid
 classDiagram
@@ -202,3 +204,136 @@ Period "0,1" -- "1,1" SpecificDay
 ```
 
 </details>
+
+## Fichier d'exemple
+
+Exemple de [l'arrêté N° 2020P19283 relatif au transport de marchandises à Paris](https://kdrive.infomaniak.com/app/drive/184671/files/25230/preview/pdf/25231) traduit en un `RegulationOrderRecord` selon le schéma ci-dessus :
+
+```json
+{
+  "id": "$uuid",
+  "organization_siret": "$siret",
+  "created_at": "2022-11-02T11:10:00.0000Z",
+  "regulation_order": {
+    "id": "$uuid",
+    "description": "Arrêté N° 2020P19283 réglementant la circulation, l'arrêt et le stationnement des véhicules de distribution ou d'enlèvement de marchandises à Paris",
+    "issuing_authority": "Préfet de Police de la Ville de Paris",
+    "regulation_id": "2020P19283",
+    "status": "madeAndImplemented",
+    "location_by_order": "TODO: AreaLocation de Paris",
+    "validity_by_order": {
+      "name": "Tous les jours à partir du 31 décembre 2020",
+      "start_date": "2020-12-31"
+    },
+    "regulations": [{
+      "id": "$uuid",
+      "type": "noEntry",
+      "condition": {
+        "id": "$uuid",
+        "condition_set": {
+          "id": "$uuid",
+          "operator": "and",
+          "conditions": [{
+              "id": "$uuid",
+              "negate": true,
+              "location_condition": {
+                "id": "$uuid",
+                "location": "Boulevard périphérique, Boulevards des Maréchaux, et les voies transerversales qui les relient"
+              }
+            },
+            {
+              "id": "$uuid",
+              "negate": true,
+              "vehicle_condition": {
+                "id": "$uuid",
+                "vehicle_characteristics": {
+                  "id": "$uuid",
+                  "type": "Approvisionnement des marchés, livraisons de farine, citernes, transport exceptionnel [...]"
+                }
+              }
+            },
+            {
+              "id": "$uuid",
+              "condition_set": {
+                "operator": "and",
+                "conditions": [{
+                    "id": "$uuid",
+                    "vehicle_condition": {
+                      "id": "$uuid",
+                      "vehicle_characteristics": {
+                        "id": "$uuid",
+                        "vehicle_type": "anyVehicle",
+                        "vehicle_usage": "cityLogistics"
+                      }
+                    }
+                  },
+                  {
+                    "id": "$uuid",
+                    "condition_set": {
+                      "operator": "or",
+                      "conditions": [{
+                          "id": "$uuid",
+                          "vehicle_condition": {
+                            "id": "$uuid",
+                            "vehicle_characteristics": {
+                              "id": "$uuid",
+                              "type": "anyVehicle",
+                              "length_characteristic": [{
+                                "comparison_operator": "greaterThanOrEqualTo",
+                                "value": 16.5
+                              }]
+                            }
+                          }
+                        },
+                        {
+                          "id": "$uuid",
+                          "condition_set": {
+                            "id": "$uuid",
+                            "operator": "and",
+                            "conditions": [{
+                                "id": "$uuid",
+                                "vehicle_condition": {
+                                  "id": "$uuid",
+                                  "vehicle_characteristics": {
+                                    "id": "$uuid",
+                                    "length_characteristic": [{
+                                        "comparison_operator": "greaterThanOrEqualTo",
+                                        "value": 12
+                                      },
+                                      {
+                                        "comparison_operator": "lowerThanOrEqualTo",
+                                        "value": 16.5
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "$uuid",
+                                "validity_condition": {
+                                  "id": "$uuid",
+                                  "overall_start_time": "2020-31-12T00:00:00Z",
+                                  "valid_period": [{
+                                    "recurring_time_period_of_day": {
+                                      "start_time": "07:00",
+                                      "end_time": "22:00"
+                                    }
+                                  }]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }]
+  }
+}
+```
