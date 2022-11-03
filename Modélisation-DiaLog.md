@@ -8,8 +8,13 @@ La modélisation s'inspire fortement de [DATEX II](https://docs.datex2.eu/). Ell
 * Un arrêté peut définir une ou plusieurs réglementations (`TrafficRegulation`).
 * Une réglementation se caractérise par un type (exemples : circulation interdite, itinéraire alternatif, stationnement interdit, etc) et un jeu de conditions où elle s'applique. Les conditions sont organisées en un arbre d'opérations booléennes (ET, OU, XOR, NON). Elles peuvent donc théoriquement refléter toute la richesse de la réglementation de circulation.
 * Les arrêtés sont édités par des utilisateurs au sein d'une organisation (métropole, département, commune, ...).
+* N.B. : Seuls les `RegulationOrder` et leurs informations seront exposés par l'API. Les utilisateurs, organisations et `RegulationOrderRecord` (enregistrement d'un arrêté dans l'outil) seront des données internes à l'outil.
 
-## Schéma
+## Schéma de données
+
+TODO : fichier du schéma de données au format JSONSchema ou TableSchema.
+
+## Diagramme d'entités
 
 [Modifier avec Mermaid Live Editor](https://mermaid.live)
 
