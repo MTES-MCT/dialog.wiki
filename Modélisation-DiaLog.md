@@ -110,7 +110,6 @@ class SpecialDay {
 User "1..N" -- "1..N" Organization
 Organization "1..N" -- "1" RegulationOrderRecord
 RegulationOrderRecord "1" -- "1" RegulationOrder
-RegulationOrder "0..1" -- "1" OverallPeriod : validity_by_order
 RegulationOrder "1..N" -- "1" TrafficRegulation : regulations
 TrafficRegulation "0..1" -- "1" RegulationCondition : condition
 RegulationCondition "0..1" -- "0..1" ConditionSet : condition_set
