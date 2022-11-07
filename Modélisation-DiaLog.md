@@ -114,7 +114,7 @@ RegulationOrder "0..1" -- "1" OverallPeriod : validity_by_order
 RegulationOrder "1..N" -- "1" TrafficRegulation : regulations
 TrafficRegulation "0..1" -- "1" RegulationCondition : condition
 RegulationCondition "0..1" -- "0..1" ConditionSet : condition_set
-%% RegulationCondition "0..1" -- "1..N" ConditionSet : conditions
+RegulationCondition "0..1" -- "0..1" ConditionSet : conditions
 RegulationCondition "0..1" -- "1" VehicleCharacteristics : vehicle_condition
 RegulationCondition "0..1" -- "0..1" OverallPeriod : validity_condition
 RegulationCondition "0..1" -- "1" LocationCondition : location_condition
