@@ -11,3 +11,8 @@
 # Décisions
 
 ## 001 - Format d'échange de données
+
+TN-ITS : https://napcore.eu/tn-its/
+
+* C'est un standard européen d'échange de données "concurrent" à DATEX II. Cf [Communiqué](https://tn-its.eu/enabling-the-traffic-services-of-tomorrow-datex-ii-tn-its-towards-interoperable-standars/) annonçant un "rapprochement" entre les deux standards pour qu'ils soient "interopérables".
+* Il se concentre sur le contenu panneaux de signalisation `RoadSign`
