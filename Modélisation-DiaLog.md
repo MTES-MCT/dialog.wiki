@@ -14,7 +14,7 @@ La modélisation s'inspire fortement de [DATEX II](https://docs.datex2.eu/). Ell
 
 TODO : fichier du schéma de données au format JSONSchema ou TableSchema.
 
-## Modèle conceptuel de données (MCD°
+## Modèle conceptuel de données (MCD)
 
 [Modifier avec Mermaid Live Editor](https://mermaid.live)
 
