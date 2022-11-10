@@ -104,7 +104,7 @@ class DayWeekMonth {
 
 class SpecialDay {
     id*: uuid
-    type: enum
+    type: enum["publicHoliday", "dayFollowingPublicHoliday", "longWeekendDay", "inLieuOfPublicHoliday", "schoolDay", "schoolHolidays", "publicEventDay", "other"]
 }
 
 User "1..N" -- "1..N" Organization
