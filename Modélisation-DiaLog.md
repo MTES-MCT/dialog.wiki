@@ -42,7 +42,6 @@ class RegulationOrder {
     issuing_authority: varchar[255]
     regulation_id: varchar[255]
     status: enum
-    location?: geometry
     created_at: datetime
 }
 
