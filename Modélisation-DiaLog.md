@@ -43,6 +43,7 @@ class RegulationOrder {
     regulation_id: varchar[255]
     status: enum
     location?: geometry
+    created_at: datetime
 }
 
 class TrafficRegulation {
