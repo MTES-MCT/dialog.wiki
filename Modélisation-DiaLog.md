@@ -34,6 +34,7 @@ class Organization {
 class RegulationOrderRecord {
     id*: uuid
     created_at: datetime
+    status: enum["draft", "published"]
 }
 
 class RegulationOrder {
@@ -41,7 +42,6 @@ class RegulationOrder {
     description: text
     issuing_authority: varchar[255]
     regulation_id: varchar[255]
-    status: enum["active"]
     created_at: datetime
 }
 
