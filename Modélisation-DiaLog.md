@@ -47,7 +47,7 @@ class RegulationOrder {
 
 class TrafficRegulation {
     id*: uuid
-    type: enum
+    type: enum["noEntry"]
 }
 
 class RegulationCondition {
