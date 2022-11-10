@@ -98,8 +98,8 @@ class TimePeriodOfDay {
 
 class DayWeekMonth {
     id*: uuid
-    applicable_day: enum[]
-    applicable_month: enum[]
+    applicable_day: enum["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    applicable_month: enum["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
 }
 
 class SpecialDay {
