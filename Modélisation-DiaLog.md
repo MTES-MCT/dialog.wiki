@@ -12,7 +12,7 @@ La modélisation s'inspire fortement de [DATEX II](https://docs.datex2.eu/). Ell
 
 ## Schéma de données
 
-TODO : fichier du schéma de données au format JSONSchema ou TableSchema.
+TODO : fichier du schéma de données au format JSONSchema.
 
 ## Modèle conceptuel de données (MCD)
 
