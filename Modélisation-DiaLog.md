@@ -41,7 +41,7 @@ class RegulationOrder {
     description: text
     issuing_authority: varchar[255]
     regulation_id: varchar[255]
-    status: enum
+    status: enum["active"]
     created_at: datetime
 }
 
