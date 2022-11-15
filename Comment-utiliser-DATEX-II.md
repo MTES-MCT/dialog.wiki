@@ -4,13 +4,15 @@ Le standard [DATEX II](https://docs.datex2.eu/) peut être un peu intimidant à 
 
 DATEX II est un standard de format d'échange de données au format XML pour le trafic routier.
 
-La version 3.2 du standard a ajouté une modélisation de la réglementation routière : [TrafficRegulation].
+La version 3.2 du standard a ajouté un schéma de réglementation routière : [TrafficRegulation](https://docs.datex2.eu/trafficregulation/index.html).
+
+DiaLog utilise ce schéma comme format d'échange de données avec les services numériques d'aide au déplacement.
 
 ## Démarrer avec le XML
 
-DATEX II définit essentiellement un format **XML**.
+On l'a dit, DATEX II est un format XML.
 
-Si, comme nous, vous aviez plutôt l'habitude d'échanger des données JSON, cela pourrait vous intimider : arrive-t-on sur le territoire de SOAP, J2E et autres technologies vues comme "anciennes" ? Restons calmes. Car même si DATEX II baigne effectivement dans cet environnement-là, pour nos besoins, vous n'aurez pas besoin de vous reconvertir au Java.
+Si, comme nous, vous aviez plutôt l'habitude d'échanger des données JSON, cela pourrait vous intimider : allez-vous devoir vous plonger dans le monde de SOAP, J2E, et autre bus MOM ? Restons calmes. En effet, DATEX II baigne dans cet environnement-là (la documentation [Developers' corner](https://docs.datex2.eu/developers/) ne mentionne que JAXB, l'outil Java pour lier son code à du XML), pour nos besoins, vous n'aurez pas besoin de vous reconvertir au Java.
 
 Il va en revanche vous falloir quelques **bases sur le XML**.
 
@@ -165,19 +167,37 @@ Faites alors l'exercice :
 ```
 </details>
 
-## DATEX II et le XML
+## DATEX II
+
+### DATEX II et XML
 
 Une fois les bases du XML assimilées, vous devriez mieux pouvoir naviguer dans le standard DATEX II.
 
-En effet, DATEX II fournit finalement essentiellement un ensemble de schémas XSD. Ces schémas permettent de valider qu'un contenu XML est conforme au standard.
+En effet, tout compte fait, DATEX II fournit essentiellement un ensemble de schémas XSD. Ces schémas permettent de valider qu'un contenu XML est conforme au standard.
 
-Nous avons ajouté les schémas XSD pertinents pour DiaLog dans [spec/datex2](https://github.com/MTES-MCT/dialog/tree/master/spec/datex2).
+Nous avons ajouté les schémas XSD que DiaLog utilise dans [spec/datex2](https://github.com/MTES-MCT/dialog/tree/master/spec/datex2).
 
-Quelques exercices :
+Voici à nouveau quelques exercices :
 
 * Inspectez `example.xml`. De quel type de publication DATEX II s'agit-il ?
 * Modifiez le fichier pour que les éléments issus de http://datex2.eu/schema/3/common soient utilisés non plus avec `com:{élément}` mais `c:{élément}`.
 * À quoi ressemblerait un fichier XML qui décrit une `SituationPublication` ?
+
+### Obtenir les schémas XSD
+
+Malheureusement, la page [téléchargements](https://docs.datex2.eu/downloads/modelv33.html) de DATEX II ne fournit pas des schémas XSD valides. Arrivez-vous à savoir pourquoi ? Indice : les schémas utilisent des alias non-définis...
+
+Par ailleurs, cette page ne fournit que les fichiers XSD individuels, mais certains schémas dépendent eux-mêmes d'autres schémas.
+
+La solution est de recourir au [Webtool](https://webtool.datex2.eu/wizard/) fourni par DATEX II pour générer la sous-partie de DATEX II qui nous intéresse.
+
+Si d'aventure vous deviez récupérer à nouveau ces schémas, voici comment procéder.
+
+* Ouvrir le [Webtool](https://webtool.datex2.eu/wizard/).
+* Dans "1. Source", choisir V3.3 DATEX II.
+* Cliquer sur "Next" jusqu'à arriver à l'écran "5. Sélection".
+* Dans "5. Selection", vérifier que seul TrafficRegulationPublication est coché, puis cliquer sur "Next".
+* Dans "6. Options", s'assurer que XML est coché, puis cliquer sur "Next" pour télécharger le `.zip` avec les schémas XSD.
 
 ## Références
 
@@ -187,7 +207,7 @@ Ces différentes ressources vous permettront d'en savoir plus sur DATEX II et le
 
 Tutoriels
 
-* [XML Tutorial](https://www.w3schools.com/xml/default.asp), W3Schools.
+* [XML Tutorial](https://www.w3schools.com/xml/default.asp), w3chools.com. (Notamment les sections "XML Tutorial", "XSD Schema" et "XSD Data Type" dans la barre latérale.)
 
 ### DATEX II
 
@@ -198,5 +218,3 @@ Introductions
 Documentation officielle
 
 * [Documentation de DATEX II](https://docs.datex2.eu/)
-
-[TrafficRegulation]: https://docs.datex2.eu/trafficregulation/index.html
