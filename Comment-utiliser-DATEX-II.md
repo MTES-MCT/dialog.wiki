@@ -1,7 +1,5 @@
 Le standard [DATEX II](https://docs.datex2.eu/) peut être un peu intimidant à première vue. Cette documentation a pour objectif de vous l'approprier.
 
-[[toc]]
-
 ## Généralités
 
 DATEX II est un standard de format d'échange de données au format XML pour le trafic routier.
@@ -27,9 +25,7 @@ Commencez par ici : [Learn XML in Y Minutes](https://learnxinyminutes.com/docs/x
   * Noeuds enfants, _nesting_
   * Document bien formé (_wellformed document_).
 
-#### Exemple
-
-Vous avez les bases ? Alors voici un exemple de document XML. Que décrit-il ?
+C'est bon ? Alors voici un exemple de document XML. Que décrit-il ?
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -57,54 +53,131 @@ Vous avez les bases ? Alors voici un exemple de document XML. Que décrit-il ?
 
 On pourrait dire qu'il décrit une bibliothèque contenant 3 livres. Chaque livre a une catégorie, ainsi qu'un titre, un auteur, une année de publication, et un prix.
 
-#### Eléments vs attributs (Données vs métadonnées)
+Vu de loin, XML ressemble à HTML. Mais [XML est différent de HTML](https://www.geeksforgeeks.org/html-vs-xml/). Contrairement à HTML, XML ne décrit pas comment afficher des données ; il décrit les données elles-mêmes.
 
-Pourquoi la catégorie est-elle un attribut de `<book>`, plutôt qu'un noeud enfant, par exemple `<category>CHILDREN</category>` ?
-
-C'est une très bonne question. Il s'agit de la zone parfois floue entre **données** et **métadonnées** (_data and metadata_). Il se trouve que tout cela a été âprement discuté par le passé... Voir par exemple [cette discussion StackOverflow](https://stackoverflow.com/questions/33746/xml-attribute-vs-xml-element) en 2009.
-
-Le HTML est un cas où cette séparation est très nette. Considérons cet exemple : `<p class="alert">Une erreur est survenue.</p>`. Il ne vous viendrait pas à l'idée d'écrire `<p><class>alert</alert>Une erreur est survenue.</p>`, n'est-ce pas ? Ce serait insérer une balise disant "alert", alors qu'on voulait qu'elle dise seulement "Une erreur est survenue", et que cette balise soit présentée comme une `alert`. Ici `class="alert"` est bien une propriété de l'élément (métadonnée : donnée sur la donnée), et non pas une propriété du paragraphe (donnée).
-
-Avouons-le, tout ça peut donner quelques noeuds au cerveau.
-
-Alors résumons :
-
-* Pour décrire la donnée à transporter, XML utilise un élément ;
-* Pour décrire un élément lui-même, XML utilise un attribut ;
-* Dans la pratique, la frontière peut rester floue selon la rigueur des formats d'échange utilisés.
+XML fournit en fait un cadre complet pour le transport de données sur le Web.
 
 ### Utiliser XML dans son éditeur de texte
 
-On passe à la pratique.
+Passons à la pratique :
 
-Démarrez votre éditeur de texte favori. Assurez-vous qu'il dispose d'outils ou d'extensions adéquates pour travailler avec XML.
+* Démarrez votre éditeur de texte favori. Assurez-vous qu'il dispose d'outils ou d'extensions adéquates pour travailler avec XML.
+* Collez le XML ci-dessus dans un fichier `bookstore.xml`. 
 
-Collez le XML ci-dessous dans un fichier `bookstore.xml`. 
-
-Voici quelques petits exercices :
+Voici alors quelques petits exercices :
 
 * Essayez d'ajouter un 4ème livre de votre choix.
 * Comment pourrait-on ajouter une information sur la maison d'édition des livres ?
 
-Suivez alors le [XML Tutorial](https://www.w3schools.com/xml/default.asp) du W3C.
-
-Vu de loin, XML ressemble à HTML. Mais [XML est différent de HTML](https://www.geeksforgeeks.org/html-vs-xml/). Contrairement à HTML, XML ne décrit pas comment afficher des données ; il décrit les données elles-mêmes.
-
-XML fournit en fait un cadre complet pour le transport de données sur le Web. Voyons-en quelques composantes.
+Pour aller plus loin, parcourez le [tutoriel XML](https://www.w3schools.com/xml/default.asp) du W3C.
 
 ### Schémas XSD
 
-Vous connaissez peut-être OpenAPI, JSONSchema autres standards du monde JSON.
+Un schéma XSD (pour Schema Definition Language) permettent de définir le schéma auquel doit se conformer un message XML. En quelque sorte, XSD est à XML ce que JSONSchema est à JSON.
 
-XML a un équivalent : les schémas XSD, pour XML Schema Definition. C'est un système qui permet de définir le schéma que doit
+Là aussi, le meilleur apprentissage est probablement la pratique.
 
-Pour vous familiariser avec ce[XML Schema Tutorial](https://www.w3schools.com/xml/schema_intro.asp du W3C.
+Alors suivez le [tutoriel XSD](https://www.w3schools.com/xml/schema_schema.asp) du W3C.
 
-#### DATEX II fournit des schémas XSD
+Vous devriez en sortir à l'aise sur les notions suivantes :
 
-Une fois ces notions assimilées, il s'avère que DATEX II nous fournit _fondamentalement_ un format de données XML formalisé par des schémas XSD.
+* Définir un namespace dans le fichier XSD : `xmlns` et `targetNamespace` ;
+* Utiliser un schéma XSD dans un fichier XML : `xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"`, `xmlns="{namespace}"` et `xsi:schemaLocation="{namespace} {fichier.xsd}"` ;
+* Utiliser un schéma XSD par alias : `xmlns:monalias="{namespace}"` puis référencer les éléments par `<monalias:un-element-exemple>` ;
+* Définir un élément avec `<xs:element>` ;
+* Définir un objet avec `<xs:element>`, `<xs:complexType>` et `<xs:sequence>` ;
+* Définir une liste avec `<xs:element>`, `<xs:complexType>`, `<xs:sequence>` et `<xs:element minOccurs="..." maxOccurs="...">` ;
+* Définir un attribut avec `<xs:attribute>` ;
+  Où faut-il le placer dans un `<xs:complexType>` ?
+  <details>
+  <summary>Réponse</summary>
+  Directement en enfant du xs:complexType, et xs:sequence.
+  </details>
+* Définir un enum avec `<xs:simpleType>`, `<xs:restriction`> et `<xs:enumeration>` ;
 
-Nous écrivons bien _des_ schémas XSD, car DATEX II se décompose en ce que le standard nomme des "packages", chacun attachés à un domaine métier du trafic routier.
+Faites alors l'exercice : 
+
+* Quel schéma XSD pourrait-on proposer pour le `bookstore.xml` ?
+* Comment faut-il modifier `bookstore.xml` pour que l'élément racine `<bookstore>` soit validé avec ce schéma ?
+* Modifier `bookstore.xml` pour qu'il utilise les éléments de `bookstore.xsd` avec un alias `b`, par exemple `<b:bookstore>`.
+
+<details>
+<summary>Cliquer pour voir une solution</summary>
+
+`books.xsd` :
+
+```xml
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<xs:schema
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns="https://example.org"
+  targetNamespace="https://example.org"
+  elementFormDefault="qualified"
+>
+  <xs:simpleType name="CategoryEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="WEB"></xs:enumeration>
+      <xs:enumeration value="COOKING"></xs:enumeration>
+      <xs:enumeration value="CHILDREN"></xs:enumeration>
+      <xs:enumeration value="GEOGRAPHY"></xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="Book">
+    <xs:sequence>
+      <xs:element name="title">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string">
+              <xs:attribute name="lang" type="xs:string"></xs:attribute>
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="author" type="xs:string"></xs:element>
+      <xs:element name="year" type="xs:gYear"></xs:element>
+      <xs:element name="price" type="xs:float"></xs:element>
+    </xs:sequence>
+    <xs:attribute name="category" type="xs:string"></xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="Bookstore">
+    <xs:sequence>
+      <xs:element name="book" type="Book" minOccurs="0" maxOccurs="unbounded"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="bookstore" type="Bookstore"></xs:element>
+</xs:schema>
+```
+
+`bookstore.xml` :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bookstore
+  xmlns="https://example.org"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="https://example.org bookstore.xsd"
+>
+    <!-- ... -->
+</bookstore>
+```
+</details>
+
+## DATEX II et le XML
+
+Une fois les bases du XML assimilées, vous devriez mieux pouvoir naviguer dans le standard DATEX II.
+
+En effet, DATEX II fournit finalement essentiellement un ensemble de schémas XSD. Ces schémas permettent de valider qu'un contenu XML est conforme au standard.
+
+Nous avons ajouté les schémas XSD pertinents pour DiaLog dans [spec/datex2](https://github.com/MTES-MCT/dialog/tree/master/spec/datex2).
+
+Quelques exercices :
+
+* Inspectez `example.xml`. De quel type de publication DATEX II s'agit-il ?
+* Modifiez le fichier pour que les éléments issus de http://datex2.eu/schema/3/common soient utilisés non plus avec `com:{élément}` mais `c:{élément}`.
+* À quoi ressemblerait un fichier XML qui décrit une `SituationPublication` ?
 
 ## Références
 
