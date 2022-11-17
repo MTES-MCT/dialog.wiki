@@ -386,7 +386,20 @@ Pour plus d'informations, se référer à la [documentation](https://developers.
 - Créer un flux partenaire : https://developers.google.com/waze/data-feed/constructing-a-partner-feed
 - Configuration du flux : https://developers.google.com/waze/data-feed/feed-setup
 
-## Google Maps
+## Google
+
+[Geo Data Upload - Travel Restrictions for Checkpoints, Road Closures, Border and Road Restrictions](https://support.google.com/mapcontentpartners/answer/144284#zippy=%2Ctravel-restrictions-for-checkpoints-road-closures-border-and-road-restrictions)
+
+Field | Description | Example
+-- | -- | --
+FROM_ID | The ID (find the id column above of a road segment) of the segment where the turn restriction starts | 14232514
+FROM_END | The start of the segment the turn restriction applies to relative to its geometry. | Either "FROM" or "TO"
+TO_ID | The ID (find the id column of a road segment) of the segment where the turn restriction ends | 14232599
+TO_END | The end of the segment the turn restriction applies to relative to its geometry | Either "FROM" or "TO"
+MODE | The mode of transportation the limitation applies to. | Either "ALL", "PEDESTRIAN", "CAR", "TRUCK", "BUS" or "NON-HOV"
+START_TM | The start time of the turn restriction, in 24-hour notation. Leave this and END_TM blank for permanent restriction | 06:00
+END_TM | The end time of the turn restriction, in 24-hour notation. Leave this and START_TM blank for permanent restriction | 10:00
+TYPE | Type of turn restriction | Either "NO LEFT TURN", "NO RIGHT TURN" or "NO U-TURN"
 
 ## Apple Maps
 
