@@ -104,6 +104,7 @@ class SpecialDay {
 User "1..N" -- "1..N" Organization
 Organization "1..N" -- "1" RegulationOrderRecord
 RegulationOrderRecord "1" -- "1" RegulationOrder
+RegulationOrder "1" -- "1" RegulationCondition
 RegulationCondition "0..1" -- "0..1" ConditionSet : condition_set
 RegulationCondition "0..1" -- "0..N" ConditionSet : conditions
 RegulationCondition "0..1" -- "1" VehicleCharacteristics : vehicle_condition
