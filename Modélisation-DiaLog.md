@@ -42,13 +42,6 @@ class RegulationOrder {
     description: text
     issuing_authority: varchar[255]
     regulation_id: varchar[255]
-    start_time: timestamp
-    end_time: ?timestamp
-}
-
-class TrafficRegulation {
-    id*: uuid
-    type: enum["noEntry"]
 }
 
 class RegulationCondition {
@@ -111,8 +104,6 @@ class SpecialDay {
 User "1..N" -- "1..N" Organization
 Organization "1..N" -- "1" RegulationOrderRecord
 RegulationOrderRecord "1" -- "1" RegulationOrder
-RegulationOrder "1..N" -- "1" TrafficRegulation : regulations
-TrafficRegulation "0..1" -- "1" RegulationCondition : condition
 RegulationCondition "0..1" -- "0..1" ConditionSet : condition_set
 RegulationCondition "0..1" -- "0..N" ConditionSet : conditions
 RegulationCondition "0..1" -- "1" VehicleCharacteristics : vehicle_condition
