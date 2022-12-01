@@ -20,7 +20,7 @@ TODO : fichier du schéma de données au format JSONSchema.
 
 ```mermaid
 classDiagram
-direction LR
+direction TB
 
 class User {
     id*: uuid
