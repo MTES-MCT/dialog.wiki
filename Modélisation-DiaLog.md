@@ -42,7 +42,6 @@ class RegulationOrder {
     description: text
     issuing_authority: varchar[255]
     regulation_id: varchar[255]
-    created_at: datetime
 }
 
 class TrafficRegulation {
