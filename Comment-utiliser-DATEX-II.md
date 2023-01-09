@@ -199,6 +199,10 @@ Si d'aventure vous deviez récupérer à nouveau ces schémas, voici comment pro
 * Dans "5. Selection", vérifier que seul TrafficRegulationPublication est coché, puis cliquer sur "Next".
 * Dans "6. Options", s'assurer que XML est coché, puis cliquer sur "Next" pour télécharger le `.zip` avec les schémas XSD.
 
+### Explorateur UML
+
+La page [DATEX II Model](https://docs.datex2.eu/_static/data/v3.4/umlmodel/html/index.htm) permet de naviguer dans le format de données DATEX II représenté avec le langage de modélisation UML.
+
 ## Avec DATEX II, comment représenter...
 
 #### Une circulation interdite
@@ -213,6 +217,22 @@ Utiliser une réglementation `AccessRestriction` de type `noEntry`.
   <!-- ... -->
 </trafficRegulation>
 ```
+
+#### Une circulation interdite dans un sens uniquement
+
+[À clarifier]
+
+Deux possibilités pour définir un sens en particulier :
+
+* SingleRoadLinearLocation (extends LinearLocation) > linearWithinLinearElement: LinearElementWithinLinear > directionOnLinearSection: DirectionEnum (aligned, opposite, bothWays, allDirections, ...) 
+* PointLocation (extends NetworkLocation) > pointAlongLinearElement: PointAlongLienarElement > directionAtPoint: DirectionEnum
+
+L'enum `DirectionEnum` ne permet de définir qu'un sens par rapport à un autre : "sens normal" ou "sens du _linearElement_"
+
+* Pour `directionOnLinearSection` et `directionAtPoint` :
+  * Par exemple, "_aligned_" signifie "_same direction as the normal direction of flow on the road network_".
+  * Mais quel est alors la "_normal direction of flow_" ? DATEX II semble supposer une connaissance externe du réseau routier. Les GPS en disposent-ils ?
+* Pour les variantes `relative*` : "Direction of traffic flow relative to the direction in which the linear element is defined"
 
 #### Une circulation à sens unique
 
