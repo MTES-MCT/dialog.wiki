@@ -226,12 +226,14 @@ Deux possibilités pour définir un sens en particulier :
 
 * SingleRoadLinearLocation (extends LinearLocation) > linearWithinLinearElement: LinearElementWithinLinear > directionOnLinearSection: DirectionEnum (aligned, opposite, bothWays, allDirections, ...) 
 * PointLocation (extends NetworkLocation) > pointAlongLinearElement: PointAlongLienarElement > directionAtPoint: DirectionEnum
+* OpenLrPointLocationReference > openlrOrientation: enum (withLineDirection, againstLineDirection, both, noOrientationOrUnknown)
 
 L'enum `DirectionEnum` ne permet de définir qu'un sens par rapport à un autre : "sens normal" ou "sens du _linearElement_"
 
 * Pour `directionOnLinearSection` et `directionAtPoint` :
   * Par exemple, "_aligned_" signifie "_same direction as the normal direction of flow on the road network_".
-  * Mais quel est alors la "_normal direction of flow_" ? DATEX II semble supposer une connaissance externe du réseau routier. Les GPS en disposent-ils ?
+  * Mais quel est alors la "_normal direction of flow_" ?
+  * :point_right: DATEX II semble supposer une connaissance externe du réseau routier. Les GPS en disposent-ils ?
 * Pour les variantes `relative*` : "Direction of traffic flow relative to the direction in which the linear element is defined"
 
 #### Une circulation à sens unique
@@ -264,8 +266,6 @@ trafficRegulation:
     newLayout: LinearLocation
 ```
 
-#### Une localisation
-
 #### Des informations complémentaires sur la ou les voies concernées
 
 Dans DATEX II, les informations liées au réseau routier peuvent être spécifiées dans `PointLocation` ou `LinearLocation`
@@ -285,6 +285,63 @@ PointLocation | LinearLocation (extends NetworkLocation):
         roadName: str? (ex: "Autoroute du Nord")
         roadNumber: str? (ex: "A1")
 ```
+
+#### Une rue où s'applique une réglementation
+
+À partir d'un nom de rue, numéro de début, numéro de fin
+
+* Là où il faut définir une `LocationReference`, utiliser la variante `SingleRoadLinearLocation` avec `.linearWithinLinearElement` (extends SingleRoadLinearElement, extends LinearElement, extends NetworkLocation, extends Location)
+  * Indiquer le nom de la rue dans `.linearElement.roadName`
+  * Indiquer (le cas échéant) la direction concernée par rapport au sens défini par `.fromPoint -> .toPoint` dans `.directionRelativeOnLinearSection`
+  * Indiquer un début dans `.fromPoint`
+    * Utiliser le type `DistanceFromLinearElementReferent`
+    * Géocoder le numéro de début (obtenir ses coordonnées GPS lat-lon)
+    * Définir `.fromReferent` 
+      * Placer les coodonnées GPS dans `.pointCoordinates`
+    * Définir `.distanceAlong: 0` (0 mètres à partir du point ainsi défini, c'est-à-dire le point lui-même)
+  * Indiquer une fin dans `.toPoint`, même format que `fromPoint`
+* Ajouter d'éventuelles informations "humaines" (nom de rue, identifiant de rue (D123, N122, etc), numéros de début et de fin) dans `.supplementaryPositionalDescription.roadInformation[].roadName/Number`
+
+**Exemple**
+
+```xml
+<implementedLocation xsi:type="loc:SingleRoadLinearLocation">
+  <loc:linearWithinLinearElement>
+    <loc:linearElement></loc:linearElement>
+    <loc:fromPoint xsi:type="loc:DistanceFromLinearElementReferent">
+      <loc:distanceAlong>0</loc:distanceAlong>
+      <loc:fromReferent>
+        <!-- DATEX II exige un identifiant unique sur ce segment, on utilise 'lat,lon' -->
+        <loc:referentIdentifier>47.366334,-1.944703</loc:referentIdentifier>
+        <loc:referentType>referenceMarker</loc:referentType>
+        <loc:pointCoordinates>
+          <loc:latitude>47.366334</loc:latitude>
+          <loc:longitude>-1.944703</loc:longitude>
+        </loc:pointCoordinates>
+      </loc:fromReferent>
+    </loc:fromPoint>
+    <loc:toPoint xsi:type="loc:DistanceFromLinearElementReferent">
+      <loc:distanceAlong>0</loc:distanceAlong>
+      <loc:fromReferent>
+        <loc:referentIdentifier>47.370631,-1.94021</loc:referentIdentifier>
+        <loc:referentType>referenceMarker</loc:referentType>
+        <loc:pointCoordinates>
+          <loc:latitude>47.370631</loc:latitude>
+          <loc:longitude>-1.94021</loc:longitude>
+        </loc:pointCoordinates>
+      </loc:fromReferent>
+    </loc:toPoint>
+  </loc:linearWithinLinearElement>
+</implementedLocation>
+```
+
+#### Une description humaine des lieux
+
+Par exemple, "Au coin de la pharmacie", ou "À partir du  parking à vélo"
+
+C'est possible avec le champ `locationDescription (String)` de `SupplementaryPositionalDescription`.
+
+A priori trop humain pour être utilisé par un calculateur d'itinéraire... Mais peut tout de même être affiché ?
 
 ## Références
 
