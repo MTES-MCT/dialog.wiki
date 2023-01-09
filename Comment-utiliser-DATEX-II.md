@@ -203,9 +203,17 @@ Si d'aventure vous deviez récupérer à nouveau ces schémas, voici comment pro
 
 #### Une circulation interdite
 
+Utiliser une réglementation `AccessRestriction` de type `noEntry`.
+
+```yaml
+trafficRegulation:
+  typeOfRegulation: # AccessRestriction
+    accessRestrictionType: enum (noEntry, ...)
+```
+
 #### Une circulation à sens unique
 
-Utiliser une `DirectionRestriction` de type `aheadOnly`
+Utiliser une réglementation `DirectionRestriction` de type `aheadOnly`
 
 ```yaml
 trafficRegulation:
