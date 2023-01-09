@@ -205,29 +205,37 @@ Si d'aventure vous deviez récupérer à nouveau ces schémas, voici comment pro
 
 Utiliser une réglementation `AccessRestriction` de type `noEntry`.
 
-```yaml
-trafficRegulation:
-  typeOfRegulation: # AccessRestriction
-    accessRestrictionType: enum (noEntry, ...)
+```xml
+<trafficRegulation>
+  <typeOfRegulation xsi:type="AccessRestriction">
+    <accessRestrictionType>noEntry</accessRestrictionType>
+  </typeOfRegulation>
+  <!-- ... -->
+</trafficRegulation>
 ```
 
 #### Une circulation à sens unique
 
 Utiliser une réglementation `DirectionRestriction` de type `aheadOnly`
 
-```yaml
-trafficRegulation:
-  typeOfRegulation: # DirectionRestriction
-    directionRestrictionType: enum (aheadOnly, ...)
+```xml
+<trafficRegulation>
+  <typeOfRegulation xsi:type="DirectionRestriction">
+    <directionRestrictionType>aheadOnly</directionRestrictionType>
+  </typeOfRegulation>
+  <!-- ... -->
+</trafficRegulation>
 ```
 
 #### Une circulation modifiée
 
 Le type de réglementation `AlternateRoadOrCarriagewayOrLaneLayout` définit "une réglementation où une route / voie a temporairement une autre disposition". Utile en cas de travaux par exemple.
 
+Schéma :
+
 ```yaml
 trafficRegulation:
-  typeOfRegulation: # AlternateRoadOrCarriagewayOrLaneLayout
+  typeOfRegulation: # xsi:type="AlternateRoadOrCarriagewayOrLaneLayout"
     ## This class describes a regulation where a road/carriageway/lane has temporarily another layout.
     deviationToHardshoulder: bool # Traffic lanes move across to the right [...]
     deviationToOtherCarrriageway: bool  # The road turns over the oncoming lane
