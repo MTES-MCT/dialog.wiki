@@ -203,9 +203,30 @@ Si d'aventure vous deviez récupérer à nouveau ces schémas, voici comment pro
 
 #### Une circulation interdite
 
-#### Une circulation alternée
+#### Une circulation à sens unique
 
-#### Une circulation réduite
+Utiliser une `DirectionRestriction` de type `aheadOnly`
+
+```yaml
+trafficRegulation:
+  typeOfRegulation: # DirectionRestriction
+    directionRestrictionType: enum (aheadOnly, ...)
+```
+
+#### Une circulation modifiée
+
+Le type de réglementation `AlternateRoadOrCarriagewayOrLaneLayout` définit "une réglementation où une route / voie a temporairement une autre disposition". Utile en cas de travaux par exemple.
+
+```yaml
+trafficRegulation:
+  typeOfRegulation: # AlternateRoadOrCarriagewayOrLaneLayout
+    ## This class describes a regulation where a road/carriageway/lane has temporarily another layout.
+    deviationToHardshoulder: bool # Traffic lanes move across to the right [...]
+    deviationToOtherCarrriageway: bool  # The road turns over the oncoming lane
+    mergedToOtherLane: bool # Closure of a traffic lane, two lanes to one.
+    roadOrCarriagewayOrLaneLayoutType: enum (road, lane, carriageway)
+    newLayout: LinearLocation
+```
 
 #### Une localisation
 
@@ -213,20 +234,20 @@ Si d'aventure vous deviez récupérer à nouveau ces schémas, voici comment pro
 
 Dans DATEX II, les informations liées au réseau routier peuvent être spécifiées dans `PointLocation` ou `LinearLocation`
 
-```
-DATEII_3_LocationReferencing.xsd
-> PointLocation | LinearLocation (extends NetworkLocation)
-  > supplementaryPositionalDescription: SupplementaryPositionalDescription
-    > carriageway: Carriageway
-      > carriageway*: enum
-      > originalNumberOfLanes?: int
-      > lane: Lane[]
-        > laneNumber?: int
-        > laneUsage?: enum (allLanesCompleteCarriageway, leftLane, middleLane, rightLane, emergencyLane, ...)
-    > roadInformation: RoadInformation[]
-      > roadDestination?: str (ex: "Lille")
-      > roadName?: str (ex: "Autoroute du Nord")
-      > roadNumber?: str (ex: "A1")
+```yaml
+# DATEII_3_LocationReferencing.xsd
+PointLocation | LinearLocation (extends NetworkLocation):
+  supplementaryPositionalDescription: # SupplementaryPositionalDescription
+    carriageway: # Carriageway
+      carriageway*: enum
+      originalNumberOfLanes: int?
+      lane: # Lane[]
+        - laneNumber: int?
+          laneUsage: enum? (allLanesCompleteCarriageway, leftLane, middleLane, rightLane, emergencyLane, ...)
+    roadInformation: # RoadInformation[]
+      - roadDestination: str? (ex: "Lille")
+        roadName: str? (ex: "Autoroute du Nord")
+        roadNumber: str? (ex: "A1")
 ```
 
 ## Références
