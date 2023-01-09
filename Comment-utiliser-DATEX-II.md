@@ -199,6 +199,32 @@ Si d'aventure vous deviez récupérer à nouveau ces schémas, voici comment pro
 * Dans "5. Selection", vérifier que seul TrafficRegulationPublication est coché, puis cliquer sur "Next".
 * Dans "6. Options", s'assurer que XML est coché, puis cliquer sur "Next" pour télécharger le `.zip` avec les schémas XSD.
 
+## Avec DATEX II, comment représenter...
+
+#### Une circulation interdite
+
+#### Une circulation alternée
+
+#### Une circulation réduite
+
+#### Une localisation
+
+#### Des informations complémentaires sur la ou les voies concernées
+
+Dans DATEX II, les informations liées au réseau routier peuvent être spécifiées dans `PointLocation` ou `LinearLocation`
+
+```
+DATEII_3_LocationReferencing.xsd
+> PointLocation | LinearLocation (extends NetworkLocation)
+  > supplementaryPositionalDescription: SupplementaryPositionalDescription
+    > carriageway: Carriageway
+      > carriageway*: enum
+      > originalNumberOfLanes?: int
+      > lane: array of
+        > laneNumber?: int
+        > laneUsage?: enum (allLanesCompleteCarriageway, leftLane, middleLane, rightLane, emergencyLane, ...)
+```
+
 ## Références
 
 Ces différentes ressources vous permettront d'en savoir plus sur DATEX II et les composants utilisés dans le cadre de DiaLog.
