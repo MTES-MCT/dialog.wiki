@@ -220,9 +220,13 @@ DATEII_3_LocationReferencing.xsd
     > carriageway: Carriageway
       > carriageway*: enum
       > originalNumberOfLanes?: int
-      > lane: array of
+      > lane: Lane[]
         > laneNumber?: int
         > laneUsage?: enum (allLanesCompleteCarriageway, leftLane, middleLane, rightLane, emergencyLane, ...)
+    > roadInformation: RoadInformation[]
+      > roadDestination?: str (ex: "Lille")
+      > roadName?: str (ex: "Autoroute du Nord")
+      > roadNumber?: str (ex: "A1")
 ```
 
 ## Références
