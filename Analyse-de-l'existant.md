@@ -386,6 +386,8 @@ Pour plus d'informations, se référer à la [documentation](https://developers.
 - Créer un flux partenaire : https://developers.google.com/waze/data-feed/constructing-a-partner-feed
 - Configuration du flux : https://developers.google.com/waze/data-feed/feed-setup
 
+Fichier XSD à respecter : https://www.gstatic.com/road-incidents/cifsv2.xsd
+
 ## Google
 
 [Geo Data Upload - Travel Restrictions for Checkpoints, Road Closures, Border and Road Restrictions](https://support.google.com/mapcontentpartners/answer/144284#zippy=%2Ctravel-restrictions-for-checkpoints-road-closures-border-and-road-restrictions)
