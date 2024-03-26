@@ -1,5 +1,7 @@
 Cette page synthétise les recherches techniques sur la modélisation existante, que ce soit pour les schémas de données standardisés ou les schémas attendus par les calculateurs d'itinéraires.
 
+Edit 26/03/2024 : Attention, cette page reflète des recherches initiales faites par l'équipe et n'est pas une page de documentation.
+
 # Standards et précédents
 
 ## DATEX II
